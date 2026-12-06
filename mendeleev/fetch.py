@@ -231,7 +231,7 @@ def fetch_ionic_radii(radius: str = "ionic_radius") -> pd.DataFrame:
     """
     if radius not in ["ionic_radius", "crystal_radius"]:
         raise ValueError(
-            "radius '{radius}', not found, available radii are: 'ionic_radius', 'crystal_radius'"
+            f"radius '{radius}', not found, available radii are: 'ionic_radius', 'crystal_radius'"
         )
 
     ir = fetch_table("ionicradii")
