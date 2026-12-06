@@ -60,7 +60,7 @@ def interpolate_property(
     x_ref = np.array(x_ref)
     y_ref = np.array(y_ref)
     if x_ref.min() <= x <= x_ref.max():
-        return np.interp([x], x_ref, y_ref)
+        return float(np.interp(x, x_ref, y_ref))
 
     # extrapolation
     if x < x_ref.min():
@@ -72,7 +72,7 @@ def interpolate_property(
 
     fit = np.polyfit(x_slice, y_slice, poly_deg)
     fn = np.poly1d(fit)
-    return fn(x)
+    return float(fn(x))
 
 
 def allred_rochow(zeff: float, radius: float) -> float:
