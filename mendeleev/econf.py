@@ -207,7 +207,7 @@ class ElectronicConfiguration(object):
 
     def shell2int(self) -> List[Tuple[int]]:
         "configuration as list of tuples (n, l, e)"
-        return [(x[0], get_l(x[1]), x[2]) for x in self.conf]
+        return [(n, get_l(o), e) for (n, o), e in self.conf.items()]
 
     def max_n(self) -> int:
         "Return the largest value of principal quantum number for the atom"

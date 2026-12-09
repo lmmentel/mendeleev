@@ -32,6 +32,11 @@ def test_largest_core():
         assert refsymbol == symbol
 
 
+def test_shell2int():
+    ec = ElectronicConfiguration("[Ne] 3s2 3p4")
+    assert ec.shell2int() == [(1, 0, 2), (2, 0, 2), (2, 1, 6), (3, 0, 2), (3, 1, 4)]
+
+
 def test_nvalence():
     pd = element("Pd")
     assert pd.nvalence() == 10
