@@ -32,6 +32,12 @@ def test_largest_core():
         assert refsymbol == symbol
 
 
+def test_valence():
+    # no core, all electrons are valence
+    assert str(ElectronicConfiguration("1s").get_valence()) == "1s1"
+    assert str(ElectronicConfiguration("[Ne] 3s2 3p4").get_valence()) == "3s2 3p4"
+
+
 def test_nvalence():
     pd = element("Pd")
     assert pd.nvalence() == 10
