@@ -36,6 +36,11 @@ def test_valence():
     # no core, all electrons are valence
     assert str(ElectronicConfiguration("1s").get_valence()) == "1s1"
     assert str(ElectronicConfiguration("[Ne] 3s2 3p4").get_valence()) == "3s2 3p4"
+    # a noble gas is its own core, so the next noble gas below it is removed
+    assert str(ElectronicConfiguration("1s2").get_valence()) == "1s2"
+    assert str(ElectronicConfiguration("[Ne]").get_valence()) == "2s2 2p6"
+    assert str(element("Kr").ec.get_valence()) == "4s2 3d10 4p6"
+    assert str(element("Rn").ec.get_valence()) == "6s2 4f14 5d10 6p6"
 
 
 def test_nvalence():
