@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import pandas as pd
 import pytest
 from mendeleev.fetch import fetch_table
@@ -39,6 +40,31 @@ def test_periodic_table_bokeh():
 def test_periodic_table_seaborn():
     elements = create_vis_dataframe()
     heatmap(elements, "c6")
+
+
+@pytest.mark.parametrize(
+    "prop,groups",
+    [
+        ("atomic_number", list(range(1, 19))),
+        # no group 12 element has a positive electron affinity
+        ("electron_affinity", [*range(1, 12), *range(13, 19)]),
+    ],
+)
+def test_heatmap_axes(prop, groups):
+    elements = create_vis_dataframe()
+    fig, ax = plt.subplots()
+    heatmap(elements, prop, ax=ax)
+
+    x = [label.get_text() for label in ax.get_xticklabels()]
+    y = [label.get_text() for label in ax.get_yticklabels()]
+    cells = ax.collections[0].get_array().reshape(len(y), len(x))
+    plt.close(fig)
+
+    assert x == [str(g) for g in groups]
+    assert y == [str(p) for p in range(1, 8)]
+    # iron is in period 4 and group 8
+    iron = elements.loc[elements["atomic_number"] == 26, prop].item()
+    assert cells[y.index("4"), x.index("8")] == iron
 
 
 @pytest.mark.parametrize("attribute", ["atomic_weight", "atomic_radius"])
