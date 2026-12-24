@@ -13,9 +13,10 @@ ARGS = ["14", "Si", "Silicon"]
 def script() -> str:
     """Path to the installed CLI script, preferring the active environment."""
     search_path = str(Path(sys.executable).parent)
-    # on Windows the launcher is ``element.py.exe`` (pip, uv) or ``element.cmd``
-    # (poetry) and ``which`` only resolves names carrying an extension from ``PATHEXT``
-    for name in (SCRIPT_NAME, f"{SCRIPT_NAME}.exe", "element.cmd"):
+    # on Windows the launcher is ``element.exe`` (uv strips the ``.py`` suffix),
+    # ``element.py.exe`` (pip) or ``element.cmd`` (poetry) and ``which`` only
+    # resolves names carrying an extension from ``PATHEXT``
+    for name in (SCRIPT_NAME, f"{SCRIPT_NAME}.exe", "element.exe", "element.cmd"):
         path = shutil.which(name, path=search_path)
         if path is not None:
             return path
