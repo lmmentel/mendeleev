@@ -13,16 +13,13 @@ ARGS = ["14", "Si", "Silicon"]
 def script() -> str:
     """Path to the installed CLI script, preferring the active environment."""
     search_path = str(Path(sys.executable).parent)
-    # on Windows the console script is installed as ``element.py.exe`` and
-    # ``which`` does not append the extension when the name ends in ``.py``
-    path = shutil.which(SCRIPT_NAME, path=search_path) or shutil.which(
-        f"{SCRIPT_NAME}.exe", path=search_path
-    )
-    assert path is not None, (
-        f"{SCRIPT_NAME} is not installed in {search_path}: "
-        f"{sorted(p.name for p in Path(search_path).iterdir())}"
-    )
-    return path
+    # on Windows ``element.py`` is installed next to an ``element.cmd`` launcher
+    # and ``which`` only resolves names carrying an extension from ``PATHEXT``
+    for name in (SCRIPT_NAME, "element.cmd"):
+        path = shutil.which(name, path=search_path)
+        if path is not None:
+            return path
+    pytest.fail(f"{SCRIPT_NAME} is not installed in {search_path}")
 
 
 def run(script: str, arg: str) -> subprocess.CompletedProcess:
