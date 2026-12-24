@@ -19,7 +19,7 @@ def script() -> str:
         path = shutil.which(name, path=search_path)
         if path is not None:
             return path
-    pytest.fail(f"{SCRIPT_NAME} is not installed in {search_path}")
+    raise AssertionError(f"{SCRIPT_NAME} is not installed in {search_path}")
 
 
 def run(script: str, arg: str) -> subprocess.CompletedProcess:
