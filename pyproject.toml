@@ -59,7 +59,7 @@ Repository = "https://github.com/lmmentel/mendeleev"
 dev = [
     "alembic>=1.5.5,<2",
     "bump2version>=1.0.1,<2",
-    "invoke>=2.2.0,<3",
+    "invoke>=2.2.0,<4",
     "ipython>=8.0,<9",
     "pandas-stubs>=1.4.0,<2; python_version < '3.12'",
     "pre-commit==4.7.0",
@@ -69,7 +69,7 @@ dev = [
     "pytest-cov>=6.0.0,<8",
 ]
 docs = [
-    "invoke>=2.2.0,<3",
+    "invoke>=2.2.0,<4",
     "sphinx>=8.0,<9",
     "sphinx-immaterial>=0.13.0",
     "sphinx-copybutton>=0.3.1",
