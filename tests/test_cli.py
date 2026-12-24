@@ -13,7 +13,11 @@ ARGS = ["14", "Si", "Silicon"]
 def script() -> str:
     """Path to the installed CLI script, preferring the active environment."""
     search_path = str(Path(sys.executable).parent)
-    path = shutil.which(SCRIPT_NAME, path=search_path)
+    # on Windows the console script is installed as ``element.py.exe`` and
+    # ``which`` does not append the extension when the name ends in ``.py``
+    path = shutil.which(SCRIPT_NAME, path=search_path) or shutil.which(
+        f"{SCRIPT_NAME}.exe", path=search_path
+    )
     assert path is not None, f"{SCRIPT_NAME} is not installed in {search_path}"
     return path
 
