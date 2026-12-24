@@ -20,9 +20,9 @@
 - **numpy**: Numerical computing (^2.0)
 
 ### Development Tools
-- **Poetry**: Dependency and environment management
+- **uv**: Dependency and environment management
 - **pytest**: Testing framework (with pytest-xdist and pytest-cov)
-- **Sphinx**: Documentation generation (with sphinx-material theme)
+- **Sphinx**: Documentation generation (with sphinx-immaterial theme)
 - **pre-commit**: Git hooks for code quality
 - **ruff**: Linting and code formatting
 - **alembic**: Database migrations
@@ -69,7 +69,7 @@ mendeleev/
 ├── alembic/             # Database migration scripts
 │   └── versions/
 ├── tasks.py             # Invoke task definitions
-├── pyproject.toml       # Poetry configuration and dependencies
+├── pyproject.toml       # Project metadata (PEP 621), uv dependency groups and dependencies
 └── CONTRIBUTING.md      # Contribution guidelines
 ```
 
@@ -77,7 +77,7 @@ mendeleev/
 
 ### Prerequisites
 - Python 3.9 or higher
-- [Poetry](https://python-poetry.org/) for dependency management
+- [uv](https://docs.astral.sh/uv/) for dependency management
 - Git
 
 ### Initial Setup
@@ -91,15 +91,15 @@ mendeleev/
 2. **Install dependencies**
    ```bash
    # Install core dependencies
-   poetry install
+   uv sync
 
    # Install with visualization dependencies
-   poetry install --with vis
+   uv sync --extra vis
    ```
 
 3. **Activate the virtual environment**
    ```bash
-   poetry shell
+   source .venv/bin/activate
    ```
 
 ## Running Tests
@@ -108,29 +108,29 @@ mendeleev/
 
 ```bash
 # Run all tests
-poetry run pytest
+uv run pytest
 
 # Run tests with coverage report
-poetry run pytest --cov=mendeleev
+uv run pytest --cov=mendeleev
 
 # Run tests in parallel (using pytest-xdist)
-poetry run pytest -n auto
+uv run pytest -n auto
 
 # Run tests with duration reporting (slowest 10 tests)
-poetry run pytest --durations=10
+uv run pytest --durations=10
 ```
 
 ### Run Specific Tests
 
 ```bash
 # Run tests in a specific file
-poetry run pytest tests/test_element.py
+uv run pytest tests/test_element.py
 
 # Run a specific test function
-poetry run pytest tests/test_element.py::test_function_name
+uv run pytest tests/test_element.py::test_function_name
 
 # Run tests matching a pattern
-poetry run pytest -k "element"
+uv run pytest -k "element"
 ```
 
 ### Test Configuration
@@ -150,12 +150,12 @@ Documentation requires additional dependencies beyond the core package:
 
 ```bash
 # Install documentation dependencies (one-time setup)
-poetry run pip install -r docs/requirements.txt
+uv sync --extra vis --group docs
 ```
 
 Required packages include:
 - sphinx, nbsphinx (documentation generator)
-- sphinx-material (documentation theme)
+- sphinx-immaterial (documentation theme)
 - myst-parser (Markdown support)
 - sphinxcontrib-bibtex (bibliography)
 - bokeh, plotly, seaborn (for visualization examples)
@@ -167,12 +167,12 @@ Required packages include:
 
 First, install documentation dependencies (one-time setup):
 ```bash
-poetry run pip install -r docs/requirements.txt
+uv sync --extra vis --group docs
 ```
 
 This includes:
 - `sphinx` - Documentation builder
-- `sphinx-material` - Material theme
+- `sphinx-immaterial` - Material theme
 - `sphinx-design` - Grid and card layouts for modern UI
 - `nbsphinx` - Jupyter notebook support
 - `sphinxcontrib-bibtex` - Bibliography support
@@ -185,15 +185,15 @@ This includes:
 # Navigate to docs directory
 cd docs
 
-# Build HTML documentation using poetry
-poetry run make html
+# Build HTML documentation using uv
+uv run make html
 
 # View the documentation
 # Open docs/build/html/index.html in your browser
 ```
 
 **Important Notes:**
-- Always use `poetry run make html` (not just `make html`)
+- Always use `uv run make html` (not just `make html`)
 - First build may take longer as it processes all notebooks
 - Build produces warnings (572 warnings is normal)
 - Successfully built docs show: "build succeeded, 572 warnings"
@@ -202,16 +202,16 @@ poetry run make html
 
 ```bash
 # Build as single HTML page
-poetry run make singlehtml
+uv run make singlehtml
 
 # Build PDF (requires LaTeX)
-poetry run make latexpdf
+uv run make latexpdf
 
 # Check for broken links
-poetry run make linkcheck
+uv run make linkcheck
 
 # Clean build artifacts
-poetry run make clean
+uv run make clean
 ```
 
 ### Rendering Data Documentation
@@ -220,10 +220,10 @@ After updating the `PropertyMetadata` model, regenerate the data documentation:
 
 ```bash
 # From project root
-poetry run inv render-data-docs
+uv run inv render-data-docs
 
 # Then rebuild docs
-cd docs && poetry run make html
+cd docs && uv run make html
 ```
 
 ### Documentation Build Troubleshooting
@@ -231,14 +231,14 @@ cd docs && poetry run make html
 **Issue: "sphinx-build command not found"**
 ```bash
 # Install doc dependencies
-poetry run pip install -r docs/requirements.txt
+uv sync --extra vis --group docs
 ```
 
 **Issue: "No module named 'myst_parser'"**
 ```bash
 # Ensure all doc dependencies are installed
 cd docs
-poetry run pip install -r requirements.txt
+uv sync --extra vis --group docs
 ```
 
 **Issue: "Build failed with SQLAlchemy errors"**
@@ -337,7 +337,7 @@ The project uses **ruff** for both linting and formatting (configured via pre-co
 5. Update `PropertyMetadata` table if needed
 6. Regenerate data docs: `inv render-data-docs`
 7. Add tests in appropriate test file
-8. Run tests: `poetry run pytest`
+8. Run tests: `uv run pytest`
 
 ### Working with the CLI
 
@@ -360,7 +360,7 @@ GitHub Actions workflow (`.github/workflows/main.yml`):
 - **Runs on**: Ubuntu, macOS, Windows
 - **Python versions**: 3.11, 3.12, 3.13, 3.14, 3.15
 - **Steps**:
-  1. Install dependencies with Poetry
+  1. Install dependencies with uv
   2. Run pre-commit hooks (ruff linting)
   3. Run pytest with coverage
   4. Publish to PyPI on tagged releases
@@ -380,7 +380,7 @@ The project uses SQLAlchemy models (`mendeleev/models.py`):
 
 ## Important Files
 
-- **pyproject.toml**: Poetry configuration, dependencies, and tool settings
+- **pyproject.toml**: Project metadata, dependencies, and tool settings
 - **tasks.py**: Invoke task definitions for common operations
 - **docs/source/conf.py**: Sphinx documentation configuration
 - **mendeleev/elements.db**: SQLite database with all element data
@@ -402,10 +402,10 @@ The test suite covers:
 
 ```bash
 # Setup
-poetry install --with vis
+uv sync --extra vis
 
 # Testing
-poetry run pytest --cov=mendeleev
+uv run pytest --cov=mendeleev
 
 # Documentation
 cd docs && make html

@@ -128,7 +128,7 @@ include Setup of env, IDE and typical getting started instructions?
 #### Prerequsites
 
 - [git](https://git-scm.com/) version control
-- [poetry](https://python-poetry.org/) for dependency and environment management
+- [uv](https://docs.astral.sh/uv/) for dependency and environment management
 
 #### Local setup
 
@@ -153,9 +153,9 @@ cd mendeleev
 3. Development installation
 
 ```bash
-poetry install                       # core deps only
-poetry install --with vis            # add visualization (bokeh, plotly, seaborn)
-poetry install --with vis,docs       # add vis + docs (nbsphinx, ipykernel)
+uv sync                       # core deps only
+uv sync --extra vis            # add visualization (bokeh, plotly, seaborn)
+uv sync --extra vis --group docs       # add vis + docs (nbsphinx, ipykernel)
 ```
 
 #### Adding new or extending existing models
@@ -183,22 +183,22 @@ Documentation is built with [Sphinx](https://www.sphinx-doc.org/en/master/) and 
 
 ```bash
 # Install docs dependencies
-poetry install --with docs
+uv sync --group docs
 
 # Build documentation
 cd docs
-poetry run make html
+uv run make html
 ```
 
 Results are placed in ``build/html`` and you can open ``build/html/index.html`` with your favorite browser to see the results.
 
-**Note**: Always use `poetry run make html` to ensure the correct Python environment is used. The build will show warnings (this is normal) and should complete with "build succeeded, 572 warnings".
+**Note**: Always use `uv run make html` to ensure the correct Python environment is used. The build will show warnings (this is normal) and should complete with "build succeeded, 572 warnings".
 
 Documentation of available [data points](https://mendeleev.readthedocs.io/en/stable/data.html) are require an extra step where metadata from
 the [PropertyMetadata](https://mendeleev.readthedocs.io/en/stable/api/models.html#propertymetadata) model is rendered into rst format  as ``docs/source/data.rst`` file. To generate an updated version of ``data.rst`` after updating ``PropertyMetadata`` run:
 
 ```bash
-poetry run inv render-data-docs
+uv run inv render-data-docs
 ```
 
 Inspect the ``data.rst`` file before committing to check that everything looks correct.
@@ -220,7 +220,7 @@ def test_parametrized(input, expected):
 Run the full suite before committing:
 
 ```bash
-poetry run pytest
+uv run pytest
 ```
 
 ## Styleguides

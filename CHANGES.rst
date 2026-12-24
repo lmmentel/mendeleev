@@ -2,6 +2,11 @@
 mendeleev Changelog
 *******************
 
+Unreleased
+----------
+
+* [MNT] Migrate development tooling from Poetry to uv: PEP 621 metadata, hatchling build backend, dependency groups, ``uv.lock``, uv-based CI and Read the Docs builds; remove ``setup.py``, ``MANIFEST.in`` and ``docs/requirements.txt``
+
 v1.4.0 (22.11.2026)
 -------------------
 

@@ -51,20 +51,20 @@ For contributors who want to run tests, build docs, or modify the code:
    cd mendeleev
 
    # Install core dependencies
-   poetry install
+   uv sync
 
    # With visualization extras
-   poetry install --with vis
+   uv sync --extra vis
 
    # Install pre-commit hooks (ruff lint + format)
    pre-commit install
 
    # Run tests
-   poetry run pytest
+   uv run pytest
 
    # Build docs (one-time: install docs deps, then build)
-   poetry install --with docs
+   uv sync --group docs
    cd docs
-   poetry run make html
+   uv run make html
 
 See :doc:`CONTRIBUTING` for full contribution guidelines.
