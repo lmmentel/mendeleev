@@ -62,7 +62,7 @@ dev = [
     "invoke>=2.2.0,<3",
     "ipython>=8.0,<9",
     "pandas-stubs>=1.4.0,<2; python_version < '3.12'",
-    "pre-commit==3.5.0",
+    "pre-commit==4.7.0",
     "pytest>=9.0.3,<10",
     "pytest-xdist>=3.6.1,<4",
     "coverage>=7.6.10,<8",
