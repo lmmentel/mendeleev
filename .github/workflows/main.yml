@@ -37,7 +37,7 @@ jobs:
         run: uv sync --locked --extra vis
 
       - name: Lint and format with ruff
-        uses: pre-commit/action@v3.0.1
+        run: uv run pre-commit run --show-diff-on-failure --color=always --all-files
 
       - name: Test with pytest
         run: uv run pytest --cov=mendeleev
