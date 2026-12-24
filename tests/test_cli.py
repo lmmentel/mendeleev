@@ -18,7 +18,10 @@ def script() -> str:
     path = shutil.which(SCRIPT_NAME, path=search_path) or shutil.which(
         f"{SCRIPT_NAME}.exe", path=search_path
     )
-    assert path is not None, f"{SCRIPT_NAME} is not installed in {search_path}"
+    assert path is not None, (
+        f"{SCRIPT_NAME} is not installed in {search_path}: "
+        f"{sorted(p.name for p in Path(search_path).iterdir())}"
+    )
     return path
 
 
