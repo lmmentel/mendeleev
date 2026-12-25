@@ -144,3 +144,33 @@ def test_multiple_allotropes_warning():
         p.boiling_point
     with pytest.warns(UserWarning, match=r"check <P\.phase_transitions>"):
         p.melting_point
+
+
+def test_potassium_thermal_properties():
+    """The three values were stored in each other's columns."""
+    k = element("K")
+    assert k.fusion_heat == pytest.approx(2.33)
+    assert k.evaporation_heat == pytest.approx(79.0)
+    assert k.thermal_conductivity == pytest.approx(102.5)
+
+
+def test_crystal_radius_is_ionic_radius_plus_14_pm():
+    """Shannon's two scales differ by 0.14 A for every ion."""
+    shift = {"cation": 14.0, "anion": -14.0}
+    for e in ELEMENTS:
+        for r in e.ionic_radii:
+            if (
+                r.ionic_radius is None
+                or r.crystal_radius is None
+                or (e.symbol, r.charge) == ("N", 5)
+            ):
+                continue
+            expected = shift["cation" if r.charge > 0 else "anion"]
+            assert r.crystal_radius - r.ionic_radius == pytest.approx(
+                expected, abs=0.6
+            ), r
+
+
+def test_corrected_radii():
+    assert element("W").vdw_radius_uff == pytest.approx(306.9)
+    assert element("Ds").covalent_radius_pyykko_triple == pytest.approx(112.0)
