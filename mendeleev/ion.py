@@ -1,7 +1,6 @@
 """Module defining the database models for ions."""
 
 from statistics import mean
-from typing import List
 from mendeleev import element
 
 
@@ -65,7 +64,7 @@ class Ion:
         return self._element.ionenergies[self.q]
 
     @property
-    def radius(self) -> List[float]:
+    def radius(self) -> list[float]:
         return [r for r in self._element.ionic_radii if r.charge == self.charge]
 
     def unicode_ion_symbol(self) -> str:

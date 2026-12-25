@@ -1,6 +1,5 @@
 """Utility functions for Mendeleev package."""
 
-from typing import Tuple
 import math
 
 import pandas as pd
@@ -9,7 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from mendeleev.db import get_session
 
 
-def coeffs(a: int, b: int = 2) -> Tuple[int, int]:
+def coeffs(a: int, b: int = 2) -> tuple[int, int]:
     """
     Return stoichometric coefficients from oxidation states
 

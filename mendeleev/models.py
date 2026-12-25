@@ -1,8 +1,10 @@
-# -*- coding: utf-8 -*-
-
 """Module defining the database models for elements and related properties."""
 
-from typing import Any, Callable, Dict, List, Tuple, Union
+from __future__ import annotations
+
+from typing import Any
+from sqlalchemy.engine import Row
+from collections.abc import Callable
 from operator import attrgetter
 import enum
 import math
@@ -381,7 +383,7 @@ class Element(Base, ReprMixin, UnitMixin):
         return self.specific_heat_capacity
 
     @hybrid_property
-    def ionenergies(self) -> Dict[int, float]:
+    def ionenergies(self) -> dict[int, float]:
         """
         Return a dict with ionization degree as keys and ionization energies
         in eV as values.
@@ -389,12 +391,12 @@ class Element(Base, ReprMixin, UnitMixin):
         return {ie.degree: ie.energy for ie in self._ionization_energies}
 
     @hybrid_property
-    def oxistates(self) -> List[int]:
+    def oxistates(self) -> list[int]:
         """Return the main oxidation states as a list of integers"""
         return self.oxidation_states()
 
     @hybrid_property
-    def sconst(self) -> Dict[Tuple[int, int], float]:
+    def sconst(self) -> dict[tuple[int, int], float]:
         """
         Return a dict with screening constants with tuples (n, s) as keys and
         screening constants as values"""
@@ -531,8 +533,8 @@ class Element(Base, ReprMixin, UnitMixin):
 
         if self.atomic_weight_uncertainty is None:
             if self.is_radioactive:
-                return "[{aw:.0f}]".format(aw=self.atomic_weight)
-            return "{aw:.3f}".format(aw=self.atomic_weight)
+                return f"[{self.atomic_weight:.0f}]"
+            return f"{self.atomic_weight:.3f}"
         else:
             dec = np.abs(
                 np.floor(np.log10(np.abs(self.atomic_weight_uncertainty)))
@@ -550,7 +552,7 @@ class Element(Base, ReprMixin, UnitMixin):
         return self.covalent_radius_pyykko
 
     @hybrid_method
-    def hardness(self, charge: int = 0) -> Union[float, None]:
+    def hardness(self, charge: int = 0) -> float | None:
         r"""
         Return the absolute hardness, calculated as
 
@@ -607,7 +609,7 @@ class Element(Base, ReprMixin, UnitMixin):
         eta = self.hardness(charge=charge)
         return None if eta is None else 1.0 / (2.0 * eta)
 
-    def oxidation_states(self, category: str = "main") -> List[int]:
+    def oxidation_states(self, category: str = "main") -> list[int]:
         """
         Utility method for accessing oxidation states.
 
@@ -634,8 +636,12 @@ class Element(Base, ReprMixin, UnitMixin):
             )
 
     def zeff(
-        self, n: int = None, o: str = None, method: str = "slater", alle: bool = False
-    ) -> Union[float, None]:
+        self,
+        n: int | None = None,
+        o: str | None = None,
+        method: str = "slater",
+        alle: bool = False,
+    ) -> float | None:
         """
         Return the effective nuclear charge for ``(n, s)``
 
@@ -685,7 +691,7 @@ class Element(Base, ReprMixin, UnitMixin):
         else:
             raise ValueError('<method> should be one of: "slater", "clementi"')
 
-    def electrophilicity(self) -> Union[float, None]:
+    def electrophilicity(self) -> float | None:
         r"""
         Calculate electrophilicity index
 
@@ -701,7 +707,7 @@ class Element(Base, ReprMixin, UnitMixin):
         else:
             return None
 
-    def electronegativity_scales(self, name: str = None) -> Union[Callable, List[str]]:
+    def electronegativity_scales(self, name: str | None = None) -> Callable | list[str]:
         # sourcery skip: assign-if-exp
         "Available electronegativity scales"
 
@@ -768,7 +774,7 @@ class Element(Base, ReprMixin, UnitMixin):
 
     def electronegativity_li_xue(
         self, charge: int = 1, radius: str = "crystal_radius"
-    ) -> Dict[Tuple[str, str], float]:
+    ) -> dict[tuple[str, str], float]:
         """
         Calculate the electronegativity of an atom according to the definition
         of Li and Xue
@@ -897,13 +903,13 @@ class Element(Base, ReprMixin, UnitMixin):
         )
         return sanderson(getattr(self, radius), noble_gas_radius)
 
-    def nvalence(self, method: str = None) -> int:
+    def nvalence(self, method: str | None = None) -> int:
         """
         Return the number of valence electrons
         """
         return self.ec.nvalence(self.block, self.period, method=method)
 
-    def oxides(self) -> List[str]:
+    def oxides(self) -> list[str]:
         """
         Return a list of possible oxides based on the oxidation number
         """
@@ -940,10 +946,10 @@ class Element(Base, ReprMixin, UnitMixin):
         return hash(self) == hash(other)
 
     def __str__(self) -> str:
-        return "{0} {1} {2}".format(self.atomic_number, self.symbol, self.name)
+        return f"{self.atomic_number} {self.symbol} {self.name}"
 
 
-def fetch_by_group(properties: List[str], group: int = 18) -> tuple[list[Any]]:
+def fetch_by_group(properties: list[str], group: int = 18) -> list[Row]:
     """
     Get a specified properties for all the elements of a given group.
 
@@ -952,7 +958,7 @@ def fetch_by_group(properties: List[str], group: int = 18) -> tuple[list[Any]]:
         group: Group number to retrieve data for
 
     Returns:
-        result: list of tuples with the requested properties for all group members
+        result: list of rows with the requested properties for all group members
     """
     if isinstance(properties, str):
         props = [properties]
@@ -1067,7 +1073,7 @@ class IonizationEnergy(Base, ReprMixin, UnitMixin):
         return self.ionization_energy
 
     def __str__(self) -> str:
-        return "{0:5d} {1:10.5f}".format(self.degree, self.energy)
+        return f"{self.degree:5d} {self.energy:10.5f}"
 
 
 class OxidationState(Base, ReprMixin):
@@ -1197,18 +1203,21 @@ class Isotope(Base, ReprMixin, UnitMixin):
         return not self.is_radioactive
 
     @property
-    def half_life_u(self) -> Union["Quantity", None]:
+    def half_life_u(self) -> Quantity | None:
         "Half life time as pint.Quantity with units"
         if self.half_life is None:
             return None
         return self.half_life * ureg(self.half_life_unit)
 
     def __str__(self) -> str:
-        return "atomic_number={0:5d}, mass_number={1:5d}, mass={2:10s}, abundance={3:10s}".format(
-            self.atomic_number,
-            self.mass_number,
-            with_uncertainty(self.mass, self.mass_uncertainty, digits=5),
-            with_uncertainty(self.abundance, self.abundance_uncertainty, digits=3),
+        mass = with_uncertainty(self.mass, self.mass_uncertainty, digits=5)
+        abundance = with_uncertainty(
+            self.abundance, self.abundance_uncertainty, digits=3
+        )
+        return (
+            f"atomic_number={self.atomic_number:5d}, "
+            f"mass_number={self.mass_number:5d}, "
+            f"mass={mass:10s}, abundance={abundance:10s}"
         )
 
 
@@ -1273,9 +1282,7 @@ class ScreeningConstant(Base, ReprMixin):
     screening = Column(Float)
 
     def __str__(self) -> str:
-        return "{0:4d} {1:3d} {2:s} {3:10.4f}".format(
-            self.atomic_number, self.n, self.s, self.screening
-        )
+        return f"{self.atomic_number:4d} {self.n:3d} {self.s:s} {self.screening:10.4f}"
 
 
 class PhaseTransition(Base, ReprMixin, UnitMixin):

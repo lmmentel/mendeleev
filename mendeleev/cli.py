@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 """Module defining the command line interface for mendeleev."""
 
 import argparse
