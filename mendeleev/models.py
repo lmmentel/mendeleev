@@ -33,7 +33,6 @@ from .electronegativity import (
 )
 from .db import get_session
 from .econf import ORBITALS, ElectronicConfiguration
-from .ion import Ion
 from .utils import coeffs
 
 
@@ -373,18 +372,6 @@ class Element(Base, ReprMixin, UnitMixin):
     def ec(self) -> ElectronicConfiguration:
         "Ground state electronic configuration as :class:`ElectronicConfiguration`"
         return ElectronicConfiguration(self.econf)
-
-    def ionize(self, n: int = 1, model: str = "experimental"):
-        """
-        Return an :class:`mendeleev.ion.Ion` with charge ``n``
-
-        Args:
-            n: ion charge, positive for cations and negative for anions, 0 is
-                not allowed
-            model: ``"experimental"`` (NIST ground states, default) or
-                ``"idealized"`` (derived using simple filling/removal rules)
-        """
-        return Ion(self, n, model=model)
 
     @hybrid_property
     def atomic_volume(self) -> float:

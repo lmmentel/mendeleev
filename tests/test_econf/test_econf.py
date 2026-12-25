@@ -3,6 +3,7 @@ import warnings
 import pytest
 
 from mendeleev import element, get_all_elements
+from mendeleev.ion import Ion
 from mendeleev.econf import (
     ConfigurationModel,
     ElectronicConfiguration,
@@ -179,13 +180,13 @@ def test_slater_old_and_new_forms():
 
 
 def test_ion_ec():
-    fe2 = element("Fe").ionize(2)
+    fe2 = Ion("Fe", 2)
     assert fe2.ec == ElectronicConfiguration("[Ar] 3d6")
-    cr3 = element("Cr").ionize(3, model=ConfigurationModel.IDEALIZED)
+    cr3 = Ion("Cr", 3, model=ConfigurationModel.IDEALIZED)
     assert cr3.ec == ElectronicConfiguration("[Ar] 3d3")
-    cl = element("Cl").ionize(-1, model="idealized")
+    cl = Ion("Cl", -1, model="idealized")
     assert cl.ec.core_symbol == "Ar" and cl.ec.ne() == 18
     with pytest.raises(LookupError):
-        element("Cl").ionize(-1).ec
+        Ion("Cl", -1).ec
     with pytest.raises(ValueError):
-        element("Fe").ionize(0)
+        Ion("Fe", 0)

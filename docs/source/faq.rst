@@ -357,10 +357,10 @@ Still Have Questions?
 - Read the full :doc:`API Reference <api/api>`
 
 
-Why does ``element("Cl").ionize(-1).ec`` raise ``LookupError``?
+Why does ``Ion("Cl", -1).ec`` raise ``LookupError``?
 ---------------------------------------------------------------
 
 By default ion configurations are experimental (NIST ground states) and mendeleev
 does not guess when no data exists, as for all anions. Use
-``ionize(-1, model="idealized")`` to derive one. See
+``Ion("Cl", -1, model="idealized")`` to derive one. See
 :ref:`experimental_vs_idealized`.

@@ -3,12 +3,9 @@
 from statistics import mean
 from functools import cached_property
 
-from typing import TYPE_CHECKING
-
+from mendeleev import element
 from .econf import ConfigurationModel, ElectronicConfiguration
-
-if TYPE_CHECKING:
-    from .models import Element
+from .models import Element
 
 
 class Ion:
@@ -28,15 +25,11 @@ class Ion:
 
     def __init__(
         self,
-        label: "str | int | Element",
+        label: str | int | Element,
         q: int = 1,
         model: str | ConfigurationModel = ConfigurationModel.EXPERIMENTAL,
     ):
-        if isinstance(label, (str, int)):
-            # imported here because mendeleev.mendeleev imports the models,
-            # which in turn import this module
-            from .mendeleev import element
-
+        if not isinstance(label, Element):
             label = element(label)
         self._element = label
         self.q = q

@@ -12,11 +12,12 @@ connected to :class:`~mendeleev.models.Element` and :class:`~mendeleev.ion.Ion`.
 
    from mendeleev import element
    from mendeleev.econf import ElectronicConfiguration
+   from mendeleev.ion import Ion
 
    fe = element("Fe")
    fe.ec                      # <ElectronicConfiguration(conf="1s2 2s2 ... 4s2")>
    fe.ec.to_str("compact")    # '[Ar] 3d6 4s2'
-   fe.ionize(2).ec            # NIST ground state of Fe2+
+   Ion("Fe", 2).ec          # NIST ground state of Fe2+
 
    ElectronicConfiguration("[Xe] 4f14 5d10 6s2 6p4").valence
 
@@ -61,11 +62,10 @@ Ions can be described in two different ways, selected with ``model=``.
 
 .. code-block:: python
 
-   from mendeleev import element
+   from mendeleev.ion import Ion
 
-   ni = element("Ni")
-   ni.ionize(1).ec.to_str("compact")                      # '[Ar] 3d9'
-   ni.ionize(1, model="idealized").ec.to_str("compact")   # '[Ar] 3d8 4s1'
+   Ion("Ni", 1).ec.to_str("compact")                      # '[Ar] 3d9'
+   Ion("Ni", 1, model="idealized").ec.to_str("compact")   # '[Ar] 3d8 4s1'
 
 The two agree for many common ions (Fe²⁺, Cu⁺, Cr³⁺), but not always:
 
@@ -98,8 +98,8 @@ The two agree for many common ions (Fe²⁺, Cu⁺, Cr³⁺), but not always:
 
 .. code-block:: python
 
-   element("Cl").ionize(-1).ec                       # LookupError
-   element("Cl").ionize(-1, model="idealized").ec    # [Ar]
+   Ion("Cl", -1).ec                       # LookupError
+   Ion("Cl", -1, model="idealized").ec    # [Ar]
 
 ``ElectronicConfiguration`` itself has no database access, so it only offers the
 idealized rules, under explicit names:
@@ -174,7 +174,7 @@ The old names still work and will be removed in a future release.
    * - ``shell2int()``
      - iterate over subshells (``s.n``, ``s.l``, ``s.electrons``)
    * - ``ionize(n)``
-     - ``ionize_idealized(n)``; or ``Element.ionize(n)`` for real ions
+     - ``ionize_idealized(n)``; or ``Ion(symbol, n).ec`` for real ions
    * - ``slater_screening(n, o, alle)``
      - ``slater_screening("3d", include_self=...)``
    * - ``shell_capactity``

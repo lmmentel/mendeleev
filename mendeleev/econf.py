@@ -9,7 +9,7 @@ of :class:`Subshell` objects.  Helper types are :class:`Orbital`,
 ``ElectronicConfiguration`` itself is pure: it knows nothing about the
 database.  Its ``ionize_idealized`` and ``add_electrons_idealized`` methods use
 simple idealized rules.  Experimental (NIST) ion configurations are provided by
-:class:`mendeleev.ion.Ion` and :meth:`mendeleev.models.Element.ionize`.
+:class:`mendeleev.ion.Ion`.
 """
 
 from __future__ import annotations

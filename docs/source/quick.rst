@@ -142,9 +142,9 @@ Access a specific isotope directly:
    from mendeleev import element
 
    # Electronic configuration of an ion (NIST ground state by default)
-   element("Fe").ionize(2).ec.to_str("compact")   # '[Ar] 3d6'
+   Ion("Fe", 2).ec.to_str("compact")   # '[Ar] 3d6'
    # simple derived rules instead, also works for anions
-   element("Cl").ionize(-1, model="idealized").ec  # [Ar]
+   Ion("Cl", -1, model="idealized").ec  # [Ar]
 
 See :doc:`electronic_configurations` for experimental vs. idealized configurations.
 
