@@ -1,5 +1,7 @@
 """Entry point for the Mendeleev package for instantiating elements and isotopes."""
 
+from numbers import Integral
+
 import sqlalchemy
 from sqlalchemy.orm import Session
 
@@ -60,7 +62,7 @@ def element(ids: int | str) -> Element:
     """
     if isinstance(ids, (list, tuple)):
         return [_get_element(i) for i in ids]
-    elif isinstance(ids, (str, int)):
+    elif isinstance(ids, (str, Integral)):
         return _get_element(ids)
     else:
         raise ValueError(
@@ -83,8 +85,12 @@ def _get_element(ids) -> Element | list[Element]:
                     )
                 else:
                     return session.query(Element).filter(Element.name == str(ids)).one()
-            elif isinstance(ids, int):
-                return session.query(Element).filter(Element.atomic_number == ids).one()
+            elif isinstance(ids, Integral):
+                return (
+                    session.query(Element)
+                    .filter(Element.atomic_number == int(ids))
+                    .one()
+                )
             raise ValueError(f"Expecting a <str> or <int>, got: {type(ids)!r}")
         except sqlalchemy.exc.NoResultFound:
             raise ValueError(f"Element not found: {ids}")
@@ -109,11 +115,15 @@ def isotope(symbol_or_atn: str | int, mass_number: int) -> Isotope:
     Returns:
         isotope (Isotope): isotope instance
     """
+    if isinstance(mass_number, Integral):
+        # sqlite3 cannot compare numpy integers with INTEGER columns
+        mass_number = int(mass_number)
+
     with get_session() as session:
-        if isinstance(symbol_or_atn, int):
+        if isinstance(symbol_or_atn, Integral):
             return (
                 session.query(Isotope)
-                .filter_by(atomic_number=symbol_or_atn, mass_number=mass_number)
+                .filter_by(atomic_number=int(symbol_or_atn), mass_number=mass_number)
                 .one()
             )
         elif isinstance(symbol_or_atn, str):

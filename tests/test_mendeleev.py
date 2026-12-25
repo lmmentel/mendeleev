@@ -1,5 +1,7 @@
+import numpy as np
 import pytest
-from mendeleev.mendeleev import deltaN
+from mendeleev.fetch import fetch_ionization_energies
+from mendeleev.mendeleev import deltaN, element, isotope
 
 
 def test_deltaN():
@@ -30,3 +32,16 @@ def test_deltaN_missing_is_zero_false():
 
 def test_deltaN_missing_is_zero_default_matches_true():
     assert deltaN("H", "Ne") == deltaN("H", "Ne", missingIsZero=True)
+
+
+@pytest.mark.parametrize("int_type", [np.int32, np.int64, np.uint8])
+def test_numpy_integer_identifiers(int_type):
+    assert element(int_type(26)).symbol == "Fe"
+    assert [e.symbol for e in element([int_type(26), int_type(27)])] == ["Fe", "Co"]
+    assert isotope(int_type(26), 56).mass_number == 56
+    assert isotope("Fe", int_type(56)).mass_number == 56
+    fe = element("Fe")
+    assert fe.zeff(int_type(3), "d") == fe.zeff(3, "d")
+    assert fe.electronegativity_li_xue(int_type(2)) == fe.electronegativity_li_xue(2)
+    assert list(fetch_ionization_energies(int_type(2)).columns) == ["IE2"]
+    assert list(fetch_ionization_energies([int_type(2)]).columns) == ["IE2"]
