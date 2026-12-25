@@ -29,7 +29,7 @@ uv run inv export             # dump db tables to csv/json/html/md/sql
 
 ## Key conventions
 
-- **Ruff only** for linting + formatting (v0.3.3). No typechecker (mypy/pyright) configured.
+- **Ruff only** for linting + formatting (v0.17.8). No typechecker (mypy/pyright) configured.
 - **pre-commit excludes** `alembic/` and `notebooks/`
 - Database is **read-only by default** via URI parameter. Alembic needs write access.
 - Adding a property: update model → alembic revision → upgrade → update PropertyMetadata → `inv render-data-docs`
