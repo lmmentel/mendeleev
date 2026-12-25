@@ -89,6 +89,7 @@ def test_interpolation_within_range():
     y_ref = [10, 20, 40, 50]
     x = 3
     result = interpolate_property(x, x_ref, y_ref)
+    assert isinstance(result, float)
     assert pytest.approx(result, 0.0001) == 30.0
 
 
