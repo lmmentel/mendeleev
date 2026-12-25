@@ -85,6 +85,13 @@ def test_periodic_table(attribute, colorby, wide_layout, backend):
         assert isinstance(fig, BokehFigure)
 
 
+@pytest.mark.parametrize("attribute", ["symbol", "block", "name_origin"])
+@pytest.mark.parametrize("backend", ["plotly", "bokeh"])
+def test_periodic_table_string_attribute(attribute, backend):
+    fig = periodic_table(attribute=attribute, backend=backend)
+    assert isinstance(fig, PlotlyFigure if backend == "plotly" else BokehFigure)
+
+
 def _make_element(color_value):
     return pd.Series({"x": 5, "y": 3, "color": color_value})
 

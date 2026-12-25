@@ -1,6 +1,5 @@
 from collections import OrderedDict
 
-import numpy as np
 import pandas as pd
 
 from bokeh.plotting import figure
@@ -58,7 +57,7 @@ def periodic_table_bokeh(
         elements.loc[:, "y_prop"] = elements["y"] + 0.35
 
     ac = "display_attribute"
-    if np.issubdtype(elements[attribute].dtype, np.floating):
+    if pd.api.types.is_float_dtype(elements[attribute]):
         elements[ac] = elements[attribute].round(decimals=decimals)
     else:
         elements[ac] = elements[attribute]
