@@ -179,8 +179,18 @@ class ElectronicConfiguration(object):
         Find the valence configuration i.e. remove the largest noble gas
         core from the current configuration and return the result.
         """
-        _, core_conf = self.get_largest_core()
-        valence = OrderedDict(set(self.conf.items()) - set(core_conf.conf.items()))
+        confset = set(self.conf.items())
+        core_items = set()
+        for _, conf in reversed(ElectronicConfiguration.noble.items()):
+            items = set(ElectronicConfiguration(conf).conf.items())
+            # a noble gas is its own core, so take the one below it instead
+            if items < confset:
+                core_items = items
+                break
+        # no core, e.g. hydrogen or helium: the whole configuration is valence
+        valence = OrderedDict(
+            (k, v) for k, v in self.conf.items() if (k, v) not in core_items
+        )
         return ElectronicConfiguration(valence)
 
     def sort(self, inplace: bool = True):
