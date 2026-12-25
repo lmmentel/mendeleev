@@ -3,7 +3,6 @@ Electronegativity scale formulas.
 """
 
 import math
-from typing import List, Union
 
 import numpy as np
 
@@ -12,7 +11,7 @@ import numpy as np
 RY = 13.605693009
 
 
-def n_effective(n: int, source: str = "slater") -> Union[float, None]:
+def n_effective(n: int, source: str = "slater") -> float | None:
     """
     Effective principal quantum number
 
@@ -44,7 +43,7 @@ def n_effective(n: int, source: str = "slater") -> Union[float, None]:
 
 
 def interpolate_property(
-    x: int, x_ref: List[int], y_ref: List[float], poly_deg: int = 1
+    x: int, x_ref: list[int], y_ref: list[float], poly_deg: int = 1
 ) -> float:
     """
     Estiate a property for element by interpolation or
@@ -133,7 +132,7 @@ def li_xue(ionization_energy: float, radius: float, valence_pqn: int) -> float:
     )
 
 
-def martynov_batsanov(ionization_energies: List[float]) -> float:
+def martynov_batsanov(ionization_energies: list[float]) -> float:
     r"""
     Calculates the electronegativity value according to Martynov and
     Batsanov as the average of the ionization energies of the valence
@@ -160,7 +159,7 @@ def mulliken(
     ionization_energy: float,
     electron_affinity: float,
     missing_is_zero: bool = False,
-) -> Union[float, None]:
+) -> float | None:
     r"""
     Return the absolute electronegativity (Mulliken scale).
 

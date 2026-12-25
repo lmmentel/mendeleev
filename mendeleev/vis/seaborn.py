@@ -1,4 +1,3 @@
-from typing import Tuple
 import seaborn as sns
 import numpy as np
 import pandas as pd
@@ -9,10 +8,10 @@ def heatmap(
     elements: pd.DataFrame,
     prop: str,
     style: str = "whitegrid",
-    figsize: Tuple[int] = (16, 10),
+    figsize: tuple[int, int] = (16, 10),
     cmap: str = "RdBu_r",
     lw: int = 1,
-    output: str = None,
+    output: str | None = None,
     **kwargs,
 ):
     """

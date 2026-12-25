@@ -1,4 +1,8 @@
-import matplotlib.pyplot as plt
+import matplotlib
+
+matplotlib.use("Agg")  # headless backend, avoids Tk dependency on CI
+
+import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd
 import pytest
 from mendeleev.fetch import fetch_table

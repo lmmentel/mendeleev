@@ -6,6 +6,7 @@ Unreleased
 ----------
 
 * [MNT] Migrate development tooling from Poetry to uv: PEP 621 metadata, hatchling build backend, dependency groups, ``uv.lock``, uv-based CI and Read the Docs builds; remove ``setup.py``, ``MANIFEST.in`` and ``docs/requirements.txt``
+* [MNT] Bump ruff to 0.17.8 (target ``py311``, ``UP`` rules), remove the obsolete Python 3.8 ``__future__`` import from ``utils.py``, move type hints to builtin generics and ``X | None`` syntax, and fix incorrect annotations in ``fetch_by_group``, ``heatmap`` and ``ElectronicConfiguration``
 
 v1.4.0 (22.11.2026)
 -------------------

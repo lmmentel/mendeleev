@@ -367,23 +367,22 @@ The mendeleev API uses type hints extensively. Here are the main types:
 
 .. code-block:: python
 
-    from typing import Union, List
     from mendeleev.models import Element, Isotope
     from mendeleev.ion import Ion
     import pandas as pd
 
     # Element access
-    element(ids: Union[int, str]) -> Element
-    element(ids: Union[List, Tuple]) -> List[Element]
+    element(ids: int | str) -> Element
+    element(ids: list | tuple) -> list[Element]
 
     # Isotope access
-    isotope(symbol_or_atn: Union[str, int], mass_number: int) -> Isotope
+    isotope(symbol_or_atn: str | int, mass_number: int) -> Isotope
 
     # Bulk data
     fetch_table(table: str) -> pd.DataFrame
 
     # Ions
-    Ion(label: Union[str, int], charge: int) -> Ion
+    Ion(label: str | int, charge: int) -> Ion
 
 
 Error Handling
