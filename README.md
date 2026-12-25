@@ -47,7 +47,6 @@ of elements, ions and isotopes in the periodic table of elements.
 
 - [Table of Contents](#table-of-contents)
 - [About the project](#about-the-project)
-  - [Interactive web app](#interactive-web-app)
 - [Installation](#installation)
 - [Documentation](#documentation)
 - [Data](#data)
@@ -97,18 +96,6 @@ periodic trends in the periodic table. If you want to
 look at some examples there are a few
 [tutorials](http://mendeleev.readthedocs.io/en/stable/tutorials.html)
 available as [jupyter notebooks](http://jupyter.org/).
-
-### Interactive web app
-
-If you would like to explore the data available in
-[mendeleev](http://mendeleev.readthedocs.org) check out the interactive
-web app at [mendeleev.herokuapp.com](http://mendeleev.herokuapp.com/)
-where you can create your own periodic tables and visualize the
-relations between various properties of elements.
-
-![Periodic table view](https://raw.githubusercontent.com/lmmentel/mendeleev/master/docs/source/_static/img/mendeleevapp_periodic.png)
-
-![Correlations view](https://raw.githubusercontent.com/lmmentel/mendeleev/master/docs/source/_static/img/mendeleevapp_correlations.png)
 
 ## Installation
 
