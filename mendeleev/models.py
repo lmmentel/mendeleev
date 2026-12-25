@@ -2,7 +2,6 @@
 
 """Module defining the database models for elements and related properties."""
 
-from __future__ import annotations
 from typing import Any, Callable, Dict, List, Tuple, Union
 from operator import attrgetter
 import enum
