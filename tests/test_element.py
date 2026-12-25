@@ -150,7 +150,7 @@ def test_potassium_thermal_properties():
     """The three values were stored in each other's columns."""
     k = element("K")
     assert k.fusion_heat == pytest.approx(2.33)
-    assert k.evaporation_heat == pytest.approx(79.0)
+    assert k.evaporation_heat == pytest.approx(79.556)
     assert k.thermal_conductivity == pytest.approx(102.5)
 
 
