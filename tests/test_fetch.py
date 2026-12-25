@@ -39,6 +39,11 @@ def test_fetch_ionic_radii(radius):
     assert isinstance(df, pd.DataFrame)
 
 
+def test_fetch_ionic_radii_invalid_radius():
+    with pytest.raises(ValueError, match="radius 'bad', not found"):
+        fetch_ionic_radii("bad")
+
+
 @pytest.mark.parametrize(
     "degree,cols",
     ((1, ["IE1"]), ([1, 2], ["IE1", "IE2"]), ([1, 2, 6], ["IE1", "IE2", "IE6"])),
