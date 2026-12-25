@@ -32,6 +32,24 @@ def test_largest_core():
         assert refsymbol == symbol
 
 
+def test_shell2int():
+    ec = ElectronicConfiguration("[Ne] 3s2 3p4")
+    assert ec.shell2int() == [(1, 0, 2), (2, 0, 2), (2, 1, 6), (3, 0, 2), (3, 1, 4)]
+    # d and f subshells
+    assert element("Fe").ec.shell2int() == [
+        (1, 0, 2),
+        (2, 0, 2),
+        (2, 1, 6),
+        (3, 0, 2),
+        (3, 1, 6),
+        (3, 2, 6),
+        (4, 0, 2),
+    ]
+    gd = element("Gd")
+    assert (4, 3, 7) in gd.ec.shell2int()
+    assert sum(e for _, _, e in gd.ec.shell2int()) == gd.atomic_number
+
+
 def test_valence():
     # no core, all electrons are valence
     assert str(ElectronicConfiguration("1s").get_valence()) == "1s1"
