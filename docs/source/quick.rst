@@ -139,6 +139,15 @@ Access a specific isotope directly:
    print(f"Ionic radius Fe²⁺: {fe2.ionic_radius} pm")
    print(f"Ionic radius Fe³⁺: {fe3.ionic_radius} pm")
 
+   from mendeleev import element
+
+   # Electronic configuration of an ion (NIST ground state by default)
+   Ion("Fe", 2).ec.to_str("compact")   # '[Ar] 3d6'
+   # simple derived rules instead, also works for anions
+   Ion("Cl", -1, model="idealized").ec  # [Ar]
+
+See :doc:`electronic_configurations` for experimental vs. idealized configurations.
+
 10. Compare electronegativity scales
 =====================================
 

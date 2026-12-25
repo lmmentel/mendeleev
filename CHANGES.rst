@@ -5,6 +5,10 @@ mendeleev Changelog
 Unreleased
 ----------
 
+* [ENH] Redesign ``ElectronicConfiguration`` as an immutable, hashable collection of typed ``Subshell`` objects (with ``Orbital``, ``Shell``, ``SpinOccupation`` and ``SpinOrbital``), strict parsing, ``[Og]`` cores, unicode/LaTeX/compact output, Hund's rule spin model, ``from_madelung`` and idealized ionization helpers
+* [ENH] Add ``Ion.ec`` using NIST ground states by default (``model="experimental"``) or derived configurations (``model="idealized"``)
+* [DEP] ``get_largest_core``, ``get_valence``, ``sort``, ``shell2int``, ``shell_capactity`` and the ``slater_screening(n, o, alle)`` call form are deprecated; ``atomre``/``shellre`` arguments and in-place mutation were removed
+
 * [MNT] Migrate development tooling from Poetry to uv: PEP 621 metadata, hatchling build backend, dependency groups, ``uv.lock``, uv-based CI and Read the Docs builds; remove ``setup.py``, ``MANIFEST.in`` and ``docs/requirements.txt``
 * [MNT] Bump ruff to 0.17.8 (target ``py311``, ``UP`` rules), remove the obsolete Python 3.8 ``__future__`` import from ``utils.py``, move type hints to builtin generics and ``X | None`` syntax, and fix incorrect annotations in ``fetch_by_group``, ``heatmap`` and ``ElectronicConfiguration``
 

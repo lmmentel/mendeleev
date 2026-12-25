@@ -236,6 +236,7 @@ If you use mendeleev in your research, see :doc:`citing` for citation formats an
    Data <data>
    Accessing data <data_access>
    Units <units>
+   Electronic configurations <electronic_configurations>
    Electronegativity <electronegativity>
 
 .. toctree::

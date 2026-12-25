@@ -355,3 +355,12 @@ Still Have Questions?
 - Search `GitHub Issues <https://github.com/lmmentel/mendeleev/issues>`_
 - Start a `Discussion <https://github.com/lmmentel/mendeleev/discussions>`_
 - Read the full :doc:`API Reference <api/api>`
+
+
+Why does ``Ion("Cl", -1).ec`` raise ``LookupError``?
+---------------------------------------------------------------
+
+By default ion configurations are experimental (NIST ground states) and mendeleev
+does not guess when no data exists, as for all anions. Use
+``Ion("Cl", -1, model="idealized")`` to derive one. See
+:ref:`experimental_vs_idealized`.
