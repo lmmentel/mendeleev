@@ -158,7 +158,7 @@ class ElectronicConfiguration:
 
         self._conf = OrderedDict(list(core.items()) + list(valence.items()))
 
-    def get_largest_core(self) -> tuple:
+    def get_largest_core(self) -> tuple[str, "ElectronicConfiguration"] | None:
         """
         Find the largest noble gas core possible for the current
         configuration and return the symbol of the corresponding noble
@@ -171,6 +171,7 @@ class ElectronicConfiguration:
             ans = confset.issuperset(nobleset)
             if ans:
                 return (s, ec)
+        return None
 
     def get_valence(self):
         """

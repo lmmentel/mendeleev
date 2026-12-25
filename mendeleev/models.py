@@ -586,7 +586,7 @@ class Element(Base, ReprMixin, UnitMixin):
                 return (self.ionenergies[charge + 1] - self.ionenergies[charge]) * 0.5
             else:
                 return None
-        elif charge < 0:
+        else:
             raise ValueError(f"Charge has to be a non-negative integer, got: {charge}")
 
     @hybrid_method
