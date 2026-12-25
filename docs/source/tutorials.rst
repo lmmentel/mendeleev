@@ -27,13 +27,13 @@ notebooks on `binder <https://mybinder.org/>`_ where you can explore the example
   — Fetch full tables as pandas DataFrames; filter, sort, and analyze across all elements.
 
 * `Electronic Configuration <https://mybinder.org/v2/gh/lmmentel/mendeleev/master?filepath=docs%2Fsource%2Fnotebooks%2Felectronic_configuration.ipynb>`_
-  — Work with electronic configurations, manipulate subshells, and derive spectroscopic terms.
+  — Parse, format and analyse electronic configurations, spin occupations, and ion configurations (experimental vs. idealized).
 
 * `Working with Units <https://mybinder.org/v2/gh/lmmentel/mendeleev/master?filepath=docs%2Fsource%2Fnotebooks%2Fworking_with_units.ipynb>`_
   — Access properties with units, convert between unit systems, and do unit-aware calculations.
 
 * `Ions <https://mybinder.org/v2/gh/lmmentel/mendeleev/master?filepath=docs%2Fsource%2Fnotebooks%2Fions.ipynb>`_
-  — Create ionic species, access charge-dependent radii and properties.
+  — Create ionic species, access charge-dependent radii, properties and electronic configurations.
 
 * `Visualizations <https://mybinder.org/v2/gh/lmmentel/mendeleev/master?filepath=docs%2Fsource%2Fnotebooks%2Fvisualizations.ipynb>`_
   — Create periodic tables colored by element properties using bokeh, plotly, and seaborn.

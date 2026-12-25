@@ -1,7 +1,14 @@
 """Module defining the database models for ions."""
 
 from statistics import mean
-from mendeleev import element
+from functools import cached_property
+
+from typing import TYPE_CHECKING
+
+from .econf import ConfigurationModel, ElectronicConfiguration
+
+if TYPE_CHECKING:
+    from .models import Element
 
 
 class Ion:
@@ -19,9 +26,49 @@ class Ion:
         "symbol",
     ]
 
-    def __init__(self, label, q=1):
-        self._element = element(label)
+    def __init__(
+        self,
+        label: "str | int | Element",
+        q: int = 1,
+        model: str | ConfigurationModel = ConfigurationModel.EXPERIMENTAL,
+    ):
+        if isinstance(label, (str, int)):
+            # imported here because mendeleev.mendeleev imports the models,
+            # which in turn import this module
+            from .mendeleev import element
+
+            label = element(label)
+        self._element = label
         self.q = q
+        self.model = ConfigurationModel(model)
+
+    @cached_property
+    def ec(self) -> ElectronicConfiguration:
+        """
+        Electronic configuration of the ion.
+
+        With ``model="experimental"`` (default) the NIST ground state is used,
+        and :class:`LookupError` is raised when it is not available (e.g.
+        anions). With ``model="idealized"`` the configuration is derived from the
+        neutral atom: electrons are removed from the highest ``n`` and ``l``, or
+        added in Madelung order.
+        """
+        neutral = self._element.ec
+        if self.model is ConfigurationModel.IDEALIZED:
+            if self.q > 0:
+                return neutral.ionize_idealized(self.q)
+            return neutral.add_electrons_idealized(-self.q)
+
+        if self.q > 0:
+            for row in self._element._ionization_energies:
+                if row.ion_charge == self.q and row.ground_shells:
+                    return ElectronicConfiguration.from_string(
+                        row.ground_shells, separator="."
+                    )
+        raise LookupError(
+            f"no experimental (NIST) configuration for {self._element.symbol} "
+            f"with charge {self.q:+d}; use model='idealized' to derive one"
+        )
 
     @property
     def q(self) -> int:

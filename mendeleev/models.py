@@ -7,6 +7,7 @@ from sqlalchemy.engine import Row
 from collections.abc import Callable
 from operator import attrgetter
 import enum
+from functools import cached_property
 import math
 import urllib.parse
 import warnings
@@ -14,7 +15,7 @@ import warnings
 import numpy as np
 from pint import UnitRegistry, Quantity
 from sqlalchemy import Column, Boolean, Integer, String, Float, ForeignKey, Text, Enum
-from sqlalchemy.orm import declarative_base, relationship, reconstructor
+from sqlalchemy.orm import declarative_base, relationship
 from sqlalchemy.ext.associationproxy import association_proxy
 from sqlalchemy.ext.hybrid import hybrid_property, hybrid_method
 from sqlalchemy.inspection import inspect
@@ -31,7 +32,8 @@ from .electronegativity import (
     interpolate_property,
 )
 from .db import get_session
-from .econf import ElectronicConfiguration, get_l, ORBITALS
+from .econf import ORBITALS, ElectronicConfiguration
+from .ion import Ion
 from .utils import coeffs
 
 
@@ -367,10 +369,22 @@ class Element(Base, ReprMixin, UnitMixin):
     scattering_factors = relationship("ScatteringFactor", lazy="subquery")
     screening_constants = relationship("ScreeningConstant", lazy="subquery")
 
-    @reconstructor
-    def init_on_load(self) -> None:
-        "Initialize the ElectronicConfiguration class as attribute of self"
-        self.ec = ElectronicConfiguration(self.econf)
+    @cached_property
+    def ec(self) -> ElectronicConfiguration:
+        "Ground state electronic configuration as :class:`ElectronicConfiguration`"
+        return ElectronicConfiguration(self.econf)
+
+    def ionize(self, n: int = 1, model: str = "experimental"):
+        """
+        Return an :class:`mendeleev.ion.Ion` with charge ``n``
+
+        Args:
+            n: ion charge, positive for cations and negative for anions, 0 is
+                not allowed
+            model: ``"experimental"`` (NIST ground states, default) or
+                ``"idealized"`` (derived using simple filling/removal rules)
+        """
+        return Ion(self, n, model=model)
 
     @hybrid_property
     def atomic_volume(self) -> float:
@@ -676,12 +690,14 @@ class Element(Base, ReprMixin, UnitMixin):
 
         if o is None:
             # take the shell with max `l` for a given `n`
-            o = ORBITALS[max(get_l(x[1]) for x in self.ec.conf.keys() if x[0] == n)]
+            o = self.ec.max_l(n)
         elif o not in ORBITALS:
             raise ValueError(f"<s> should be one of {', '.join(ORBITALS)}")
 
         if method.lower() == "slater":
-            return self.atomic_number - self.ec.slater_screening(n=n, o=o, alle=alle)
+            return self.atomic_number - self.ec.slater_screening(
+                f"{n}{o}", include_self=alle
+            )
         elif method.lower() == "clementi":
             sc = self.sconst.get((n, o), None)
             if sc is None:
