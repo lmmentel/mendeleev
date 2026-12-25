@@ -1,7 +1,5 @@
 """Utility functions to fetch data from the database in bulk"""
 
-from typing import List, Optional, Union
-
 import pandas as pd
 from sqlalchemy import text
 
@@ -65,7 +63,7 @@ def fetch_table(table: str, **kwargs) -> pd.DataFrame:
         return pd.read_sql_query(sql=text(query), con=conn, **kwargs)
 
 
-def fetch_electronegativities(scales: Optional[List[str]] = None) -> pd.DataFrame:
+def fetch_electronegativities(scales: list[str] | None = None) -> pd.DataFrame:
     """
     Fetch electronegativity scales for all elements as :py:class:`pandas.DataFrame`
 
@@ -121,7 +119,7 @@ def fetch_electronegativities(scales: Optional[List[str]] = None) -> pd.DataFram
     return df.set_index("atomic_number")
 
 
-def fetch_ionization_energies(degree: Union[List[int], int] = 1) -> pd.DataFrame:
+def fetch_ionization_energies(degree: list[int] | int = 1) -> pd.DataFrame:
     """
     Fetch a :py:class:`pandas.DataFrame` with ionization energies for all elements
     indexed by atomic number.
@@ -165,7 +163,7 @@ def fetch_ionization_energies(degree: Union[List[int], int] = 1) -> pd.DataFrame
         df = pd.merge(
             df,
             energies.loc[:, ["atomic_number", "ionization_energy"]].rename(
-                columns={"ionization_energy": "IE{0:d}".format(d)}
+                columns={"ionization_energy": f"IE{d:d}"}
             ),
             on="atomic_number",
             how="left",

@@ -29,7 +29,7 @@ The database file should be included with the package installation. If it's miss
    .. code-block:: bash
 
        cd /path/to/mendeleev
-       poetry install
+       uv sync
 
 Dependencies Not Installed
 ---------------------------
@@ -44,8 +44,8 @@ Install with visualization dependencies:
     # Using pip
     pip install mendeleev[vis]
 
-    # Using poetry
-    poetry install --with vis
+    # Using uv
+    uv sync --extra vis
 
     # Using conda
     conda install -c conda-forge mendeleev bokeh plotly seaborn
@@ -159,7 +159,7 @@ Import only what you need:
 
 .. code-block:: bash
 
-    poetry run inv timeimport
+    uv run inv timeimport
 
 Slow Data Fetching
 ------------------
@@ -237,7 +237,7 @@ Install visualization dependencies:
 
     pip install mendeleev[vis]
     # or
-    poetry install --with vis
+    uv sync --extra vis
 
 
 Type Hinting Issues

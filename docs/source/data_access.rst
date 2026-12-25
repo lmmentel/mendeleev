@@ -104,8 +104,8 @@ In order to use this functionality you'll need to clone the mendeleev repository
 
     git clone https://github.com/lmmentel/mendeleev.git
     cd mendeleev
-    poetry install
-    poetry run inv export
+    uv sync
+    uv run inv export
 
 
 After the command is executed you'll find the exported files in the `data` directory. The

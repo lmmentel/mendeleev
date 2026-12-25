@@ -204,8 +204,8 @@ Yes, using the export functionality:
     cd mendeleev
 
     # Export to multiple formats (CSV, JSON, HTML, Markdown, SQL)
-    poetry install
-    poetry run inv export
+    uv sync
+    uv run inv export
 
 Or access the raw data at `mendeleev-data <https://github.com/lmmentel/mendeleev-data>`_.
 
@@ -243,13 +243,13 @@ How do I run the tests?
 .. code-block:: bash
 
     # Install development dependencies
-    poetry install
+    uv sync
 
     # Run all tests
-    poetry run pytest
+    uv run pytest
 
     # Run with coverage
-    poetry run pytest --cov=mendeleev
+    uv run pytest --cov=mendeleev
 
 How do I build the documentation locally?
 ------------------------------------------

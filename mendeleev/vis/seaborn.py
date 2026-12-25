@@ -1,4 +1,3 @@
-from typing import Tuple
 import seaborn as sns
 import numpy as np
 import pandas as pd
@@ -9,10 +8,10 @@ def heatmap(
     elements: pd.DataFrame,
     prop: str,
     style: str = "whitegrid",
-    figsize: Tuple[int] = (16, 10),
+    figsize: tuple[int, int] = (16, 10),
     cmap: str = "RdBu_r",
     lw: int = 1,
-    output: str = None,
+    output: str | None = None,
     **kwargs,
 ):
     """
@@ -32,16 +31,16 @@ def heatmap(
 
     # add lanthanides and actinides
 
-    args = {"columns": "period", "index": "group_id", "values": prop}
+    args = {"index": "period", "columns": "group_id", "values": prop}
     els = elements[list(args.values())].dropna()
     elements_rect = els.pivot(**args)
 
     sns.set(font_scale=1.5, style=style, rc={"figure.figsize": figsize})
     mask = np.asarray(elements_rect.isnull())
+    kwargs.setdefault("xticklabels", [int(g) for g in elements_rect.columns])
+    kwargs.setdefault("yticklabels", [int(p) for p in elements_rect.index])
     ax = sns.heatmap(elements_rect, cmap=cmap, mask=mask, linewidths=lw, **kwargs)
-    n = len(ax.xaxis.get_ticklabels())
-    ax.set_yticklabels(elements_rect.index[::-1], rotation=0)
-    ax.set_xticklabels(list(range(1, n + 1)))
+    ax.tick_params(axis="y", labelrotation=0)
     ax.xaxis.tick_top()
     ax.xaxis.set_label_position("top")
     ax.set_xlabel("Group")

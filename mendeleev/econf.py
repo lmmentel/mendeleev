@@ -2,7 +2,7 @@
 Implementation of the abstraction for the elctronic configuration object.
 """
 
-from typing import Dict, List, Pattern, Tuple, Union
+from re import Pattern
 from collections import OrderedDict
 import math
 import re
@@ -19,10 +19,8 @@ def get_l(subshell: str) -> int:
         return ORBITALS.index(subshell.lower())
     else:
         raise ValueError(
-            (
-                f'wrong subshell label: "{subshell}",'
-                + f' should be one of: {", ".join(ORBITALS)}'
-            )
+            f'wrong subshell label: "{subshell}",'
+            + f" should be one of: {', '.join(ORBITALS)}"
         )
 
 
@@ -58,14 +56,11 @@ def shell_capactity(shell: str) -> int:
         return 2 * (SHELLS.index(shell.upper()) + 1) ** 2
     else:
         raise ValueError(
-            (
-                f'wrong shell label: "{shell}",'
-                + f' should be one of: {", ".join(SHELLS)}'
-            )
+            f'wrong shell label: "{shell}",' + f" should be one of: {', '.join(SHELLS)}"
         )
 
 
-class ElectronicConfiguration(object):
+class ElectronicConfiguration:
     """Electronic configuration handler"""
 
     noble = OrderedDict(
@@ -80,7 +75,10 @@ class ElectronicConfiguration(object):
     )
 
     def __init__(
-        self, conf: Union[str, Dict] = None, atomre: str = None, shellre: str = None
+        self,
+        conf: str | dict | None = None,
+        atomre: str | None = None,
+        shellre: str | None = None,
     ):
         self.atomre = atomre
         self.shellre = shellre
@@ -92,7 +90,7 @@ class ElectronicConfiguration(object):
         return self._conf
 
     @conf.setter
-    def conf(self, value: Union[str, Dict]) -> OrderedDict:
+    def conf(self, value: str | dict) -> None:
         "Setter method for initializing the configuration"
         if isinstance(value, str):
             self.confstr = value
@@ -160,7 +158,7 @@ class ElectronicConfiguration(object):
 
         self._conf = OrderedDict(list(core.items()) + list(valence.items()))
 
-    def get_largest_core(self) -> Tuple:
+    def get_largest_core(self) -> tuple[str, "ElectronicConfiguration"] | None:
         """
         Find the largest noble gas core possible for the current
         configuration and return the symbol of the corresponding noble
@@ -173,14 +171,25 @@ class ElectronicConfiguration(object):
             ans = confset.issuperset(nobleset)
             if ans:
                 return (s, ec)
+        return None
 
     def get_valence(self):
         """
         Find the valence configuration i.e. remove the largest noble gas
         core from the current configuration and return the result.
         """
-        _, core_conf = self.get_largest_core()
-        valence = OrderedDict(set(self.conf.items()) - set(core_conf.conf.items()))
+        confset = set(self.conf.items())
+        core_items = set()
+        for _, conf in reversed(ElectronicConfiguration.noble.items()):
+            items = set(ElectronicConfiguration(conf).conf.items())
+            # a noble gas is its own core, so take the one below it instead
+            if items < confset:
+                core_items = items
+                break
+        # no core, e.g. hydrogen or helium: the whole configuration is valence
+        valence = OrderedDict(
+            (k, v) for k, v in self.conf.items() if (k, v) not in core_items
+        )
         return ElectronicConfiguration(valence)
 
     def sort(self, inplace: bool = True):
@@ -198,14 +207,14 @@ class ElectronicConfiguration(object):
                 )
             )
 
-    def electrons_per_shell(self) -> Dict[str, int]:
+    def electrons_per_shell(self) -> dict[str, int]:
         "Return number of electrons per shell as dict"
         return {
             s: sum(v for k, v in self.conf.items() if k[0] == n)
             for n, s in zip(range(1, self.max_n() + 1), SHELLS)
         }
 
-    def shell2int(self) -> List[Tuple[int]]:
+    def shell2int(self) -> list[tuple[int, int, int]]:
         "configuration as list of tuples (n, l, e)"
         return [(n, get_l(o), e) for (n, o), e in self.conf.items()]
 
@@ -239,7 +248,7 @@ class ElectronicConfiguration(object):
         else:
             raise ValueError(f"wrong <wrt>: {wrt}")
 
-    def nvalence(self, block: str, period: int, method: str = None) -> int:
+    def nvalence(self, block: str, period: int, method: str | None = None) -> int:
         "Return the number of valence electrons"
         if block in {"s", "p"}:
             return sum(v for k, v in self.conf.items() if k[0] == self.max_n())
@@ -367,9 +376,7 @@ class ElectronicConfiguration(object):
 
     def to_str(self) -> str:
         "Return a string with the configuration"
-        return " ".join(
-            "{n:d}{s:s}{e:d}".format(n=k[0], s=k[1], e=v) for k, v in self.conf.items()
-        )
+        return " ".join(f"{k[0]:d}{k[1]:s}{v:d}" for k, v in self.conf.items())
 
     def __repr__(self) -> str:
         return f'<ElectronicConfiguration(conf="{self.to_str()}")>'
@@ -419,13 +426,11 @@ def print_spin_occupations(sodict, average=True):
 
         else:
             a = ", ".join(
-                "{0:3.1f}".format(x)
-                for x in [1] * occ["alpha"] + [0] * (nss - occ["alpha"])
+                f"{x:3.1f}" for x in [1] * occ["alpha"] + [0] * (nss - occ["alpha"])
             )
 
             b = ", ".join(
-                "{0:3.1f}".format(x)
-                for x in [1] * occ["beta"] + [0] * (nss - occ["beta"])
+                f"{x:3.1f}" for x in [1] * occ["beta"] + [0] * (nss - occ["beta"])
             )
 
         alphas.append(a)

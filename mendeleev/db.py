@@ -21,11 +21,9 @@ _engines: dict = {}
 
 def _build_engine(dbpath: str, read_only: bool) -> Engine:
     if read_only:
-        connectstr = "sqlite:///file:{path:s}?mode=ro&nolock=1&uri=true".format(
-            path=dbpath
-        )
+        connectstr = f"sqlite:///file:{dbpath:s}?mode=ro&nolock=1&uri=true"
     else:
-        connectstr = "sqlite:///{path:s}".format(path=dbpath)
+        connectstr = f"sqlite:///{dbpath:s}"
     return create_engine(connectstr, echo=False)
 
 
@@ -36,7 +34,7 @@ def _dispose_engines() -> None:
         engine.dispose()
 
 
-def get_engine(dbpath: str = None, read_only: bool = True) -> Engine:
+def get_engine(dbpath: str | None = None, read_only: bool = True) -> Engine:
     """Return the db engine.
 
     Engines are cached per ``(dbpath, read_only)`` so that all callers share a
@@ -50,7 +48,7 @@ def get_engine(dbpath: str = None, read_only: bool = True) -> Engine:
     return _engines[key]
 
 
-def get_session(dbpath: str = None, read_only: bool = True) -> Session:
+def get_session(dbpath: str | None = None, read_only: bool = True) -> Session:
     """Return the database session connection."""
     engine = get_engine(dbpath=dbpath, read_only=read_only)
     db_session = sessionmaker(bind=engine, autoflush=False, autocommit=False)
