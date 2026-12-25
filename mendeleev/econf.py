@@ -21,7 +21,7 @@ def get_l(subshell: str) -> int:
         raise ValueError(
             (
                 f'wrong subshell label: "{subshell}",'
-                + f' should be one of: {", ".join(ORBITALS)}'
+                + f" should be one of: {', '.join(ORBITALS)}"
             )
         )
 
@@ -60,7 +60,7 @@ def shell_capactity(shell: str) -> int:
         raise ValueError(
             (
                 f'wrong shell label: "{shell}",'
-                + f' should be one of: {", ".join(SHELLS)}'
+                + f" should be one of: {', '.join(SHELLS)}"
             )
         )
 
