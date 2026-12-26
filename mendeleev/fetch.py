@@ -1,5 +1,7 @@
 """Utility functions to fetch data from the database in bulk"""
 
+from numbers import Integral
+
 import pandas as pd
 from sqlalchemy import text
 
@@ -135,9 +137,11 @@ def fetch_ionization_energies(degree: list[int] | int = 1) -> pd.DataFrame:
 
     # validate degree
     if isinstance(degree, (list, tuple, set)):
-        if not all(isinstance(d, int) for d in degree) or any(d <= 0 for d in degree):
+        if not all(isinstance(d, Integral) for d in degree) or any(
+            d <= 0 for d in degree
+        ):
             raise ValueError("degree should be a list of positive ints")
-    elif isinstance(degree, int):
+    elif isinstance(degree, Integral):
         if degree <= 0:
             raise ValueError("degree should be positive")
         degree = [degree]

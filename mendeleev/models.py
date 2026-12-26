@@ -9,6 +9,7 @@ from operator import attrgetter
 import enum
 from functools import cached_property
 import math
+from numbers import Integral
 import urllib.parse
 import warnings
 
@@ -672,7 +673,7 @@ class Element(Base, ReprMixin, UnitMixin):
         # identify the valence s,p vs d,f
         if n is None:
             n = self.ec.max_n()
-        elif not isinstance(n, int):
+        elif not isinstance(n, Integral):
             raise ValueError(f"<n> should be an integer, got: {type(n)}")
 
         if o is None:
@@ -792,7 +793,7 @@ class Element(Base, ReprMixin, UnitMixin):
                 coordination string as keys or tuple of coordination and spin
                 if the ion is LS or HS
         """
-        if (not isinstance(charge, int)) or (charge == 0):
+        if (not isinstance(charge, Integral)) or (charge == 0):
             raise ValueError(f"charge should be a nonzero initeger, got: {charge}")
 
         if radius not in ["ionic_radius", "crystal_radius"]:

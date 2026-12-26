@@ -5,6 +5,7 @@ mendeleev Changelog
 Unreleased
 ----------
 
+* [FIX] Accept NumPy integers, such as values taken from the tables returned by ``fetch_table``, as atomic numbers, mass numbers, charges and ionization degrees in ``element``, ``isotope``, ``fetch_ionization_energies``, ``Element.zeff`` and ``Element.electronegativity_li_xue``
 * [ENH] Redesign ``ElectronicConfiguration`` as an immutable, hashable collection of typed ``Subshell`` objects (with ``Orbital``, ``Shell``, ``SpinOccupation`` and ``SpinOrbital``), strict parsing, ``[Og]`` cores, unicode/LaTeX/compact output, Hund's rule spin model, ``from_madelung`` and idealized ionization helpers
 * [ENH] Add ``Ion.ec`` using NIST ground states by default (``model="experimental"``) or derived configurations (``model="idealized"``)
 * [DEP] ``get_largest_core``, ``get_valence``, ``sort``, ``shell2int``, ``shell_capactity`` and the ``slater_screening(n, o, alle)`` call form are deprecated; ``atomre``/``shellre`` arguments and in-place mutation were removed
