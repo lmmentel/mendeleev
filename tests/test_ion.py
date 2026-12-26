@@ -70,3 +70,11 @@ def test_ie(fe2):
 def test_repr(fe2):
     assert repr(fe2) == "Fe²⁺"
     assert str(fe2) == "Fe²⁺"
+
+
+@pytest.mark.parametrize("model", ["experimental", "idealized"])
+def test_ec_follows_charge(model):
+    ion = Ion("Fe", 2, model=model)
+    assert ion.ec.ne() == 24
+    ion.q = 3
+    assert ion.ec.ne() == ion.electrons == 23

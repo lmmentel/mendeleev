@@ -1,7 +1,6 @@
 """Module defining the database models for ions."""
 
 from statistics import mean
-from functools import cached_property
 
 from mendeleev import element
 from .econf import ConfigurationModel, ElectronicConfiguration
@@ -35,7 +34,7 @@ class Ion:
         self.q = q
         self.model = ConfigurationModel(model)
 
-    @cached_property
+    @property
     def ec(self) -> ElectronicConfiguration:
         """
         Electronic configuration of the ion.
