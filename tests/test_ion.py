@@ -1,6 +1,7 @@
 import pytest
 from pytest import approx
 from mendeleev import element
+from mendeleev.econf import ConfigurationModel
 from mendeleev.ion import Ion
 
 
@@ -70,3 +71,15 @@ def test_ie(fe2):
 def test_repr(fe2):
     assert repr(fe2) == "Fe²⁺"
     assert str(fe2) == "Fe²⁺"
+
+
+def test_model_set_after_creation():
+    ion = Ion("Ce", 2)
+    ion.model = "idealized"
+    assert ion.model is ConfigurationModel.IDEALIZED
+    assert ion.ec == Ion("Ce", 2, model="idealized").ec
+
+
+def test_model_rejects_unknown_value():
+    with pytest.raises(ValueError):
+        Ion("Ce", 2).model = "ideal"

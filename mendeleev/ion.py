@@ -64,6 +64,14 @@ class Ion:
         )
 
     @property
+    def model(self) -> ConfigurationModel:
+        return self._model
+
+    @model.setter
+    def model(self, value: str | ConfigurationModel) -> None:
+        self._model = ConfigurationModel(value)
+
+    @property
     def q(self) -> int:
         return self._q
 
