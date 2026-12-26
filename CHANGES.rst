@@ -12,6 +12,7 @@ Unreleased
 
 * [MNT] Migrate development tooling from Poetry to uv: PEP 621 metadata, hatchling build backend, dependency groups, ``uv.lock``, uv-based CI and Read the Docs builds; remove ``setup.py``, ``MANIFEST.in`` and ``docs/requirements.txt``
 * [MNT] Bump ruff to 0.17.8 (target ``py311``, ``UP`` rules), remove the obsolete Python 3.8 ``__future__`` import from ``utils.py``, move type hints to builtin generics and ``X | None`` syntax, and fix incorrect annotations in ``fetch_by_group``, ``heatmap`` and ``ElectronicConfiguration``
+* [FIX] Accept text columns such as ``symbol`` or ``block`` as ``attribute`` of ``periodic_table`` with pandas 3, where it raised ``TypeError``
 * [FIX] Correct seven stored values: ``fusion_heat``, ``evaporation_heat`` and ``thermal_conductivity`` of K, which were in each other's columns, the Shannon radii of Ce(IV) X and Cu(III) VI, ``vdw_radius_uff`` of W and ``covalent_radius_pyykko_triple`` of Ds
 * [FIX] Set the evaporation heat of K to 79.556 kJ/mol (enthalpy of vaporization from NIST-JANAF table K-001, Chase 1998) and cite it in the property metadata, via an alembic data migration
 * [FIX] Correct the quadrupole moments of K-39, K-40 and K-41, which were ten times too large, and the sign of the g-factor of Ag-109 (IAEA nuclear moments database), via an alembic data migration
