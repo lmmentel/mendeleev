@@ -721,15 +721,15 @@ class Element(Base, ReprMixin, UnitMixin):
             "cottrell-sutton": self.electronegativity_cottrell_sutton,
             "ghosh": self.electronegativity_ghosh,
             "gordy": self.electronegativity_gordy,
-            "gunnarsson-lundqvist": self.en_gunnarsson_lundqvist,
+            "gunnarsson-lundqvist": self.electronegativity_gunnarsson_lundqvist,
             "li-xue": self.electronegativity_li_xue,
             "martynov-batsanov": self.electronegativity_martynov_batsanov,
-            "miedema": self.en_miedema,
+            "miedema": self.electronegativity_miedema,
             "mullay": self.electronegativity_mullay,
             "mulliken": self.electronegativity_mulliken,
             "nagle": self.electronegativity_nagle,
             "pauling": self.electronegativity_pauling,
-            "robles-bartolotti": self.en_robles_bartolotti,
+            "robles-bartolotti": self.electronegativity_robles_bartolotti,
             "sanderson": self.electronegativity_sanderson,
         }
 
@@ -775,6 +775,10 @@ class Element(Base, ReprMixin, UnitMixin):
     def electronegativity_ghosh(self) -> float:
         "Ghosh's electronegativity"
         return self.en_ghosh
+
+    def electronegativity_gunnarsson_lundqvist(self) -> float:
+        "Gunnarsson-Lundqvist's electronegativity"
+        return self.en_gunnarsson_lundqvist
 
     def electronegativity_li_xue(
         self, charge: int = 1, radius: str = "crystal_radius"
@@ -842,6 +846,10 @@ class Element(Base, ReprMixin, UnitMixin):
         else:
             return None
 
+    def electronegativity_miedema(self) -> float:
+        "Miedema's electronegativity"
+        return self.en_miedema
+
     def electronegativity_mulliken(
         self,
         charge: int = 0,
@@ -889,6 +897,10 @@ class Element(Base, ReprMixin, UnitMixin):
     def electronegativity_pauling(self) -> float:
         "Pauling's electronegativity"
         return self.en_pauling
+
+    def electronegativity_robles_bartolotti(self) -> float:
+        "Robles-Bartolotti's electronegativity"
+        return self.en_robles_bartolotti
 
     def electronegativity_sanderson(
         self, radius: str = "covalent_radius_pyykko"

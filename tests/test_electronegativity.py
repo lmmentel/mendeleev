@@ -1,5 +1,6 @@
 import pytest
 
+from mendeleev import element
 from mendeleev.models import Element
 from mendeleev.electronegativity import (
     allred_rochow,
@@ -20,6 +21,30 @@ def test_scales_exception():
     e = Element()
     with pytest.raises(ValueError):
         e.electronegativity(scale="unknown")
+
+
+@pytest.mark.parametrize("scale", Element().electronegativity_scales())
+def test_all_scales_are_callable(scale):
+    # Si has a value for every scale
+    assert element("Si").electronegativity(scale) is not None
+
+
+@pytest.mark.parametrize(
+    "scale, attribute",
+    [
+        ("allen", "en_allen"),
+        ("ghosh", "en_ghosh"),
+        ("gunnarsson-lundqvist", "en_gunnarsson_lundqvist"),
+        ("miedema", "en_miedema"),
+        ("mullay", "en_mullay"),
+        ("pauling", "en_pauling"),
+        ("robles-bartolotti", "en_robles_bartolotti"),
+    ],
+)
+@pytest.mark.parametrize("symbol", ["Si", "Fe", "Og"])
+def test_stored_scales_return_stored_value(symbol, scale, attribute):
+    e = element(symbol)
+    assert e.electronegativity(scale) == getattr(e, attribute)
 
 
 def test_mulliken():
