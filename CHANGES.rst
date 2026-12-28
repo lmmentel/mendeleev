@@ -16,6 +16,7 @@ Unreleased
 * [FIX] Correct seven stored values: ``fusion_heat``, ``evaporation_heat`` and ``thermal_conductivity`` of K, which were in each other's columns, the Shannon radii of Ce(IV) X and Cu(III) VI, ``vdw_radius_uff`` of W and ``covalent_radius_pyykko_triple`` of Ds
 * [FIX] Set the evaporation heat of K to 79.556 kJ/mol (enthalpy of vaporization from NIST-JANAF table K-001, Chase 1998) and cite it in the property metadata, via an alembic data migration
 * [FIX] Correct the quadrupole moments of K-39, K-40 and K-41, which were ten times too large, and the sign of the g-factor of Ag-109 (IAEA nuclear moments database), via an alembic data migration
+* [FIX] Restore the exponents of 109 isotope decay mode intensities, e.g. spontaneous fission of U-238 is 5.44e-5 %, not 5.44 %, and the labels of 352 decay modes, e.g. ``B-2n`` instead of ``2n`` (NUBASE2020), via an alembic data migration
 
 v1.4.0 (22.11.2026)
 -------------------
