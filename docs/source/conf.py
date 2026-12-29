@@ -336,6 +336,9 @@ autodoc_default_options = {
     "exclude-members": "__weakref__",
 }
 
+# Give nbsphinx HTML output instead of Plotly's unsupported JSON MIME type.
+os.environ["PLOTLY_RENDERER"] = "notebook"
+
 # mathjax downgrade to version to get plotly working in nbsphinx
 mathjax_path = (
     "https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML"
@@ -369,6 +372,19 @@ def skip_hybrid_properties(app, what, name, obj, skip, options):
     return skip
 
 
+def strip_plotly_mathjax(app, pagename, templatename, context, doctree):
+    """Use Sphinx's MathJax instead of loading another copy for every figure."""
+    body = context.get("body", "")
+    if pagename.startswith("notebooks/") and "plotly-graph-div" in body:
+        context["body"] = re.sub(
+            r'<script src="https://cdnjs\.cloudflare\.com/ajax/libs/mathjax/'
+            r'[^"]+/tex-svg\.min\.js"></script>',
+            "",
+            body,
+        )
+
+
 def setup(app):
     """Sphinx setup hook."""
     app.connect("autodoc-skip-member", skip_hybrid_properties)
+    app.connect("html-page-context", strip_plotly_mathjax)
