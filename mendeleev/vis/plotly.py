@@ -1,4 +1,3 @@
-import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.express as px
@@ -123,7 +122,7 @@ def periodic_table_plotly(
     )
 
     ac = "display_attribute"
-    if np.issubdtype(elements[attribute].dtype, np.floating):
+    if pd.api.types.is_float_dtype(elements[attribute]):
         elements[ac] = elements[attribute].round(decimals=decimals)
     else:
         elements[ac] = elements[attribute]
