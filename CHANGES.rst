@@ -2,23 +2,33 @@
 mendeleev Changelog
 *******************
 
-Unreleased
-----------
+v1.5.0 (31.12.2026)
+-------------------
 
-* [DOC] Document that nuclear isomers are not represented in the isotopes table, so the abundance of Ta-180m (0.01201 %) is missing and the Ta abundances do not add up to its atomic weight
-* [FIX] Fix ``Element.electronegativity`` raising ``TypeError`` for the ``gunnarsson-lundqvist``, ``miedema`` and ``robles-bartolotti`` scales
-* [FIX] Accept NumPy integers, such as values taken from the tables returned by ``fetch_table``, as atomic numbers, mass numbers, charges and ionization degrees in ``element``, ``isotope``, ``fetch_ionization_energies``, ``Element.zeff`` and ``Element.electronegativity_li_xue``
-* [ENH] Redesign ``ElectronicConfiguration`` as an immutable, hashable collection of typed ``Subshell`` objects (with ``Orbital``, ``Shell``, ``SpinOccupation`` and ``SpinOrbital``), strict parsing, ``[Og]`` cores, unicode/LaTeX/compact output, Hund's rule spin model, ``from_madelung`` and idealized ionization helpers
-* [ENH] Add ``Ion.ec`` using NIST ground states by default (``model="experimental"``) or derived configurations (``model="idealized"``)
-* [DEP] ``get_largest_core``, ``get_valence``, ``sort``, ``shell2int``, ``shell_capactity`` and the ``slater_screening(n, o, alle)`` call form are deprecated; ``atomre``/``shellre`` arguments and in-place mutation were removed
-
-* [MNT] Migrate development tooling from Poetry to uv: PEP 621 metadata, hatchling build backend, dependency groups, ``uv.lock``, uv-based CI and Read the Docs builds; remove ``setup.py``, ``MANIFEST.in`` and ``docs/requirements.txt``
-* [MNT] Bump ruff to 0.17.8 (target ``py311``, ``UP`` rules), remove the obsolete Python 3.8 ``__future__`` import from ``utils.py``, move type hints to builtin generics and ``X | None`` syntax, and fix incorrect annotations in ``fetch_by_group``, ``heatmap`` and ``ElectronicConfiguration``
-* [FIX] Accept text columns such as ``symbol`` or ``block`` as ``attribute`` of ``periodic_table`` with pandas 3, where it raised ``TypeError``
-* [FIX] Correct seven stored values: ``fusion_heat``, ``evaporation_heat`` and ``thermal_conductivity`` of K, which were in each other's columns, the Shannon radii of Ce(IV) X and Cu(III) VI, ``vdw_radius_uff`` of W and ``covalent_radius_pyykko_triple`` of Ds
-* [FIX] Set the evaporation heat of K to 79.556 kJ/mol (enthalpy of vaporization from NIST-JANAF table K-001, Chase 1998) and cite it in the property metadata, via an alembic data migration
-* [FIX] Correct the quadrupole moments of K-39, K-40 and K-41, which were ten times too large, and the sign of the g-factor of Ag-109 (IAEA nuclear moments database), via an alembic data migration
-* [FIX] Restore the exponents of 109 isotope decay mode intensities, e.g. spontaneous fission of U-238 is 5.44e-5 %, not 5.44 %, and the labels of 352 decay modes, e.g. ``B-2n`` instead of ``2n`` (NUBASE2020), via an alembic data migration
+* [ENH] Redesign ``ElectronicConfiguration`` as an immutable, hashable collection of typed ``Subshell`` objects (with ``Orbital``, ``Shell``, ``SpinOccupation`` and ``SpinOrbital``), strict parsing, ``[Og]`` cores, unicode/LaTeX/compact output, Hund's rule spin model, ``from_madelung`` and idealized ionization helpers by :user:`@lmmentel` in :pr:`315`
+* [ENH] Add ``Ion.ec`` using NIST ground states by default (``model="experimental"``) or derived configurations (``model="idealized"``) by :user:`@lmmentel` in :pr:`315`
+* [DEP] ``get_largest_core``, ``get_valence``, ``sort``, ``shell2int``, ``shell_capactity`` and the ``slater_screening(n, o, alle)`` call form are deprecated; ``atomre``/``shellre`` arguments and in-place mutation were removed by :user:`@lmmentel` in :pr:`315`
+* [FIX] Fix ``Element.electronegativity`` raising ``TypeError`` for the ``gunnarsson-lundqvist``, ``miedema`` and ``robles-bartolotti`` scales by :user:`@piyushraj44` in :pr:`326`
+* [FIX] Accept NumPy integers, such as values taken from the tables returned by ``fetch_table``, as atomic numbers, mass numbers, charges and ionization degrees in ``element``, ``isotope``, ``fetch_ionization_energies``, ``Element.zeff`` and ``Element.electronegativity_li_xue`` by :user:`@M-Colley` in :pr:`319`
+* [FIX] Accept text columns such as ``symbol`` or ``block`` as ``attribute`` of ``periodic_table`` with pandas 3, where it raised ``TypeError`` by :user:`@M-Colley` in :pr:`323`
+* [FIX] Plot groups and periods on the correct axes in ``heatmap`` by :user:`@M-Colley` in :pr:`305`
+* [FIX] Return ``False`` from ``ElectronicConfiguration.__contains__`` for non-subshell keys by :user:`@ARYAMANN7279` in :pr:`322`
+* [FIX] Do not fail in ``ElectronicConfiguration.get_valence`` when there is no noble gas core by :user:`@ARYAMANN7279` in :pr:`295`
+* [FIX] Return the ``(n, l, e)`` tuples from ``ElectronicConfiguration.shell2int`` by :user:`@ARYAMANN7279` in :pr:`294`
+* [FIX] Return a float from ``interpolate_property`` by :user:`@prathameshfuke` in :pr:`291`
+* [FIX] Format the radius into the ``fetch_ionic_radii`` error message by :user:`@prathameshfuke` in :pr:`293`
+* [FIX] Install the ``element.py`` command and require ``pyfiglet`` 1.x by :user:`@itzzdev09` in :pr:`288`
+* [FIX] Correct seven stored values: ``fusion_heat``, ``evaporation_heat`` and ``thermal_conductivity`` of K, which were in each other's columns, the Shannon radii of Ce(IV) X and Cu(III) VI, ``vdw_radius_uff`` of W and ``covalent_radius_pyykko_triple`` of Ds by :user:`@Nezhinskiy` in :pr:`317`
+* [FIX] Set the evaporation heat of K to 79.556 kJ/mol (enthalpy of vaporization from NIST-JANAF table K-001, Chase 1998) and cite it in the property metadata, via an alembic data migration by :user:`@lmmentel` in :pr:`318`
+* [FIX] Correct the quadrupole moments of K-39, K-40 and K-41, which were ten times too large, and the sign of the g-factor of Ag-109 (IAEA nuclear moments database), via an alembic data migration by :user:`@Nezhinskiy` in :pr:`324`
+* [FIX] Restore the exponents of 109 isotope decay mode intensities, e.g. spontaneous fission of U-238 is 5.44e-5 %, not 5.44 %, and the labels of 352 decay modes, e.g. ``B-2n`` instead of ``2n`` (NUBASE2020), via an alembic data migration by :user:`@JRusak` in :pr:`328`
+* [MNT] Migrate development tooling from Poetry to uv: PEP 621 metadata, hatchling build backend, dependency groups, ``uv.lock``, uv-based CI and Read the Docs builds; remove ``setup.py``, ``MANIFEST.in`` and ``docs/requirements.txt`` by :user:`@lmmentel` in :pr:`307`
+* [MNT] Bump ruff to 0.17.8 (target ``py311``, ``UP`` rules), remove the obsolete Python 3.8 ``__future__`` import from ``utils.py``, move type hints to builtin generics and ``X | None`` syntax, and fix incorrect annotations in ``fetch_by_group``, ``heatmap`` and ``ElectronicConfiguration`` by :user:`@lmmentel` in :pr:`314`
+* [MNT] Add a test that the ``element.py`` CLI is installed and runs by :user:`@lmmentel` in :pr:`306`
+* [MNT] Remove the unused ``conda-recipe``, the conda-forge feedstock owns packaging by :user:`@lmmentel` in :pr:`287`
+* [DOC] Document that nuclear isomers are not represented in the isotopes table, so the abundance of Ta-180m (0.01201 %) is missing and the Ta abundances do not add up to its atomic weight by :user:`@lmmentel` in :pr:`330`
+* [DOC] Render Plotly periodic tables in the visualization notebooks by :user:`@manojLuffy` in :pr:`329`
+* [DOC] Remove references to the discontinued web app by :user:`@lmmentel` in :pr:`316`
 
 v1.4.0 (22.11.2026)
 -------------------

@@ -1,6 +1,6 @@
 [project]
 name = "mendeleev"
-version = "1.4.0"
+version = "1.5.0"
 description = "Pythonic periodic table of elements"
 keywords = ["periodic table", "chemistry", "elements", "science"]
 classifiers = [
