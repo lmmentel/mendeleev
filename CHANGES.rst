@@ -5,6 +5,7 @@ mendeleev Changelog
 Unreleased
 ----------
 
+* [DOC] Document that nuclear isomers are not represented in the isotopes table, so the abundance of Ta-180m (0.01201 %) is missing and the Ta abundances do not add up to its atomic weight
 * [FIX] Fix ``Element.electronegativity`` raising ``TypeError`` for the ``gunnarsson-lundqvist``, ``miedema`` and ``robles-bartolotti`` scales
 * [FIX] Accept NumPy integers, such as values taken from the tables returned by ``fetch_table``, as atomic numbers, mass numbers, charges and ionization degrees in ``element``, ``isotope``, ``fetch_ionization_energies``, ``Element.zeff`` and ``Element.electronegativity_li_xue``
 * [ENH] Redesign ``ElectronicConfiguration`` as an immutable, hashable collection of typed ``Subshell`` objects (with ``Orbital``, ``Shell``, ``SpinOccupation`` and ``SpinOrbital``), strict parsing, ``[Og]`` cores, unicode/LaTeX/compact output, Hund's rule spin model, ``from_madelung`` and idealized ionization helpers
