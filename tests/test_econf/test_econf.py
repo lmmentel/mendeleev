@@ -63,6 +63,7 @@ def test_collection_protocol():
     ec = ElectronicConfiguration("1s2 2s1")
     assert len(ec) == 2
     assert "2s" in ec and "2p" not in ec
+    assert 5 not in ec and None not in ec
     assert ec["2s"] == Subshell(2, Orbital.s, 1)
     assert ec[(1, "s")].is_full
     assert dict(ec.conf) == {(1, "s"): 2, (2, "s"): 1}

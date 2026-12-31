@@ -441,7 +441,7 @@ class ElectronicConfiguration:
     def __contains__(self, key) -> bool:
         try:
             self[key]
-        except (KeyError, ValueError):
+        except (KeyError, ValueError, TypeError):
             return False
         return True
 
