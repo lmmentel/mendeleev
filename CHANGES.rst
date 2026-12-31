@@ -26,7 +26,7 @@ v1.5.0 (31.12.2026)
 * [MNT] Bump ruff to 0.17.8 (target ``py311``, ``UP`` rules), remove the obsolete Python 3.8 ``__future__`` import from ``utils.py``, move type hints to builtin generics and ``X | None`` syntax, and fix incorrect annotations in ``fetch_by_group``, ``heatmap`` and ``ElectronicConfiguration`` by :user:`@lmmentel` in :pr:`314`
 * [MNT] Add a test that the ``element.py`` CLI is installed and runs by :user:`@lmmentel` in :pr:`306`
 * [MNT] Remove the unused ``conda-recipe``, the conda-forge feedstock owns packaging by :user:`@lmmentel` in :pr:`287`
-* [DOC] Document that nuclear isomers are not represented in the isotopes table, so the abundance of Ta-180m (0.01201 %) is missing and the Ta abundances do not add up to its atomic weight by :user:`@lmmentel` in :pr:`330`
+* [DOC] Document that nuclear isomers are not represented in the isotopes table, so the abundance of Ta-180m (0.01201 %) is missing and the Ta abundances do not add up to its atomic weight by :user:`@lmmentel` in :pr:`331`
 * [DOC] Render Plotly periodic tables in the visualization notebooks by :user:`@manojLuffy` in :pr:`329`
 * [DOC] Remove references to the discontinued web app by :user:`@lmmentel` in :pr:`316`
 
