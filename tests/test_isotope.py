@@ -72,3 +72,37 @@ def test_silver_109_g_factor():
     """Both stable silver isotopes have negative magnetic moments."""
     assert isotope("Ag", 107).g_factor < 0
     assert isotope("Ag", 109).g_factor == pytest.approx(-0.26102)
+
+
+@pytest.mark.parametrize(
+    "symbol, mass_number, mode, intensity",
+    [
+        ("Na", 30, "B-A", 5.5e-5),
+        ("Ra", 226, "14C", 2.6e-9),
+        ("U", 235, "SF", 7e-9),
+        ("U", 238, "SF", 5.44e-5),
+        ("U", 238, "2B-", 2.2e-10),
+        ("Pu", 240, "SF", 5.796e-6),
+    ],
+)
+def test_decay_mode_small_intensities(symbol, mass_number, mode, intensity):
+    """NUBASE2020 gives these intensities (in %) in scientific notation."""
+    modes = {m.mode: m.intensity for m in isotope(symbol, mass_number).decay_modes}
+    assert modes[mode] == pytest.approx(intensity, abs=0)
+
+
+@pytest.mark.parametrize(
+    "symbol, mass_number, expected",
+    [
+        ("Li", 11, {"B-n": 86.3, "B-2n": 4.1, "B-3n": 1.9}),
+        ("Ar", 31, {"B+2p": 9.0, "B+3p": 0.07, "2p": 0.0006}),
+        ("Fe", 45, {"2p": 70.0, "B+2p": 7.8}),
+        ("He", 5, {"n": 100.0}),
+        ("He", 10, {"2n": 100.0}),
+    ],
+)
+def test_beta_delayed_and_direct_emission(symbol, mass_number, expected):
+    """Beta-delayed emission is a different decay mode than direct emission."""
+    modes = {m.mode: m.intensity for m in isotope(symbol, mass_number).decay_modes}
+    assert {k: v for k, v in modes.items() if k in expected} == expected
+    assert not {"2n", "3n", "2p", "3p"} & (modes.keys() - expected.keys())
