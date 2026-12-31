@@ -1187,6 +1187,14 @@ class Isotope(Base, ReprMixin, UnitMixin):
         quadrupole_moment (float): Quadrupole moment
         quadrupole_moment_uncertainty (float): Uncertainty for the `quadrupole_moment`
         spin (str): Nuclear spin
+
+    Note:
+        The table holds one row per ground state, so nuclear isomers are not
+        represented. The only element where this affects abundances is Ta: the
+        natural abundance of the isomer Ta-180m (0.01201 %, NIST) is not stored,
+        because the ``A=180`` row is the 8.154 h ground state. The Ta
+        abundances therefore sum to 99.98799 %, and their weighted mass is
+        about 0.02 below ``Element.atomic_weight``.
     """
 
     __tablename__ = "isotopes"
